@@ -47,7 +47,7 @@ See [Alerts and notifications](Alerts-and-Notifications) for what each alert con
 
 On the Settings tab each check has one dropdown: **Off**, **Show in Health** or **Show and notify**. Event checks (joined, left, interview failed) only have **Off** and **Notify**.
 
-The default `notify_checks` are `battery_low`, `frozen`, `interview_failed`, `joined`, `left`, `offline`, `silent`, `unidentified` and `weak_signal`. Every other check shows on the Health tab only. The check keys are listed on [Health checks](Health-Checks#the-checks).
+The default `notify_checks` are `battery_low`, `frozen`, `interview_failed`, `joined`, `left`, `network_offline`, `offline`, `silent`, `unidentified` and `weak_signal`. Every other check shows on the Health tab only. The check keys are listed on [Health checks](Health-Checks#the-checks).
 
 ## Thresholds
 

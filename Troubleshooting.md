@@ -22,7 +22,7 @@ Add its base topic to `base_topics` and restart the app. Each instance needs its
 
 ## No alert when a network went offline
 
-**Network offline** is set to **Show in Health** by default. Set it to **Show and notify** in **Settings → Checks** to get an alert.
+Installs from before this was fixed have **Network offline** set to **Show in Health**. Set it to **Show and notify** in **Settings → Checks** to get an alert.
 
 ## The map is empty, or a device is missing from it
 
