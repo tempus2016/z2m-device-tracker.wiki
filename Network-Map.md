@@ -1,0 +1,57 @@
+# Network map
+
+The **Map** tab draws each Zigbee network from its latest routing scan: which router every battery device connects through, which routers can hear each other, and how strong each link is.
+
+## Routing scans
+
+A routing scan asks Zigbee2MQTT for its network map. It adds radio traffic for a few minutes, and can take several minutes on a large network, so by default it runs once a night at 03:00. Change the time, or turn the nightly scan off, in **Settings → Routing scan**. You can also start one with **Run routing scan** on the Map or Health tab. Only one scan runs at a time.
+
+Sleepy battery devices often miss a scan. That's normal; the advice lists them so you can spot one that keeps missing.
+
+The last 40 scans of each network are kept.
+
+## Reading the map
+
+- **Dots**: the coordinator, routers, battery devices, and devices that need attention, each in its own colour (see the legend).
+- **Solid lines**: which router each battery device uses.
+- **Dashed lines**: links between routers. By default only the strongest are drawn; **All router links** shows every one.
+- **Line colour**: link quality (LQI). Higher is better; up to 255.
+
+Drag dots to rearrange them, drag the background to pan, and scroll to zoom. **Reset layout** puts everything back. Click a dot to see that device's links, or open the device.
+
+## Advice
+
+Under each map, the tracker suggests fixes based on the latest scan. Problems come first:
+
+| Advice | What it means |
+| --- | --- |
+| **Weak link, better router nearby** | A battery device connects with LQI below 60, but another router hears it much better. Power-cycle the device, or press its button a few times near the stronger router. |
+| **Weak link, router in the same room** | A battery device has a weak link and there's a router in its area. **Move** opens the [move assistant](Pairing-and-Moving-Devices#moving-a-device-to-another-router) with that router chosen. |
+| **Weak link, no router in the room** | Add a mains-powered Zigbee plug or switch nearby, then move the device to it. |
+| **Router with only weak links** | A router's best link to the rest of the mesh is below 50. Everything that routes through it suffers too. Move it closer, or add a router in between. |
+| **Overloaded router** | A router carries more than 10 battery devices directly (12 for the coordinator). A router or two nearby spreads the load. |
+| **Room without a router** | An area has two or more battery devices and no router. A smart plug in that room gives them a closer connection. |
+| **Missing from the scan** | Active devices that weren't in the scan. |
+
+Advice that mentions a room uses the device's area in Home Assistant, so set areas on your devices to get the most out of it.
+
+## Comparing scans
+
+Once there's more than one scan, each map has **Showing** and **Compare with**:
+
+- **Showing** picks which scan to draw. Advice is always for the latest scan.
+- **Compare with** lists what changed since an earlier scan: devices that moved to a different router, and links whose LQI went up or down by 25 or more.
+
+Use it to check a change worked. For example: add a smart plug, wait for the next nightly scan (or run one), then compare with the scan before.
+
+## Radio channels
+
+The Health tab's **Radio channels** card shows each network's Zigbee channel against the 2.4 GHz Wi-Fi channels you've entered in **Settings → Routing scan → Wi-Fi channels**. Your router's Wi-Fi settings show which channel it uses.
+
+It warns when:
+
+- a Zigbee channel overlaps a Wi-Fi channel. The easiest fix is usually moving the Wi-Fi to the channel it suggests (1, 6 or 11), because changing the Zigbee channel means re-pairing every device;
+- a Zigbee channel sits just beside a Wi-Fi channel. Usually fine, but busy Wi-Fi can cause the odd drop;
+- two of your Zigbee networks share a channel. That only matters if they're in range of each other and one has dropouts. It suggests a clearer channel.
+
+Without Wi-Fi channels entered, only the last check runs.
