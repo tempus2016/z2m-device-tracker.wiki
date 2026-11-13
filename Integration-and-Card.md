@@ -1,6 +1,6 @@
 # Integration and card
 
-The integration is optional. It reads from the app every 15 seconds and adds summary sensors, an action and a dashboard card. The app keeps working, and keeps sending alerts, without it. See [Installation](Installation#the-integration-optional) to set it up.
+The integration is optional. It reads from the app every 15 seconds and adds summary sensors, an action, a dashboard card and Repairs issues. The app keeps working, and keeps sending alerts, without it. See [Installation](Installation#the-integration-optional) to set it up.
 
 ## Sensors
 
@@ -72,6 +72,12 @@ The card shows:
 - a link to open the Zigbee Tracker. Clicking a count opens it too.
 
 It updates on its own when anything changes.
+
+## Repairs
+
+The integration copies the app's warnings, and every check you've set to **Show and notify**, into **Settings → Repairs**, next to the rest of your system's issues. Each one is titled `Zigbee: <device> - <problem>` and links to the Zigbee Tracker. It clears itself when the problem is fixed.
+
+It's on by default. To turn it off, go to **Settings → Devices & services → Z2M Device Tracker → Configure** and turn off **Show problems in Settings > Repairs**. Turning it off removes the issues it created.
 
 ## Changing the app's address
 

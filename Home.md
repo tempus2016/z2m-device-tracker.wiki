@@ -9,7 +9,7 @@ It comes in two parts, both in the [same repository](https://github.com/tempus20
 | Part | What it does |
 | --- | --- |
 | **App** | Listens to Zigbee2MQTT over MQTT, keeps the history, runs the health checks and sends alerts. Opens as **Zigbee Tracker** in the sidebar. Required. |
-| **Integration** | Optional. Adds summary sensors, an `import_history` action and a dashboard card. |
+| **Integration** | Optional. Adds summary sensors, an `import_history` action, a dashboard card and Repairs issues. |
 
 ## Start here
 

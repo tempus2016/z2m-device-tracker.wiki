@@ -23,9 +23,9 @@ Open a device to see its tabs:
 
 | Tab | What's on it |
 | --- | --- |
-| **Info** | Model, manufacturer, firmware, power source, network, area, IEEE address, radio maker (worked out from the address, useful for devices Zigbee2MQTT couldn't identify), and the device's capabilities. |
+| **Info** | Model, manufacturer, firmware, power source, network, area, IEEE address, radio maker (worked out from the address, useful for devices Zigbee2MQTT couldn't identify), its traffic (messages an hour over the last 6 hours, its usual rate, messages in the last 24 hours, and Zigbee2MQTT's own message, leave and address-change counters), its current and lost bindings, and the device's capabilities. |
 | **Health** | Current problems, signal over the last 7 days, availability and 30-day uptime, monitored readings, and routing from the last scan. |
-| **History** | Every name the device has had, and its logbook: joins, leaves, renames, interviews, reconfigures, firmware updates, battery changes. |
+| **History** | Every name the device has had, and its logbook: joins, leaves, renames, interviews, reconfigures, firmware updates, battery changes, and bindings added, removed, restored or unbound. |
 | **Battery** | Only for battery devices. See [Batteries](Batteries). |
 | **Notes** | Free-text notes and asset details. |
 
@@ -49,6 +49,8 @@ For each device the tracker keeps:
 - **Availability.** Online and offline changes, and outages used for the 30-day uptime.
 - **Signal.** Hourly averages of link quality (LQI), kept for 14 days.
 - **Battery.** One reading a day, kept for 400 days, plus your replacement records.
+- **Bindings.** The current bindings Zigbee2MQTT reports, and any that disappeared. A binding removed with Zigbee2MQTT's Unbind is logged as unbound rather than lost. See [Binding lost](Health-Checks#binding-lost).
+- **Traffic.** Hourly message counts, for the message rates and the [chatty device](Health-Checks#chatty-device) check.
 - **Readings.** For temperature, humidity, pressure, CO₂, VOC, PM2.5 and soil moisture: the last value and when it last changed, for the frozen-reading check.
 
 The **Activity** tab shows the same events across all devices, newest first, grouped by day. It keeps the latest 3000 events.

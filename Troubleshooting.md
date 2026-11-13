@@ -20,10 +20,6 @@ Add its base topic to `base_topics` and restart the app. Each instance needs its
 - For a notify action, check the name works in **Developer tools → Actions**, for example `notify.mobile_app_your_phone`.
 - Check the problem isn't [ignored](Health-Checks#ignoring-a-problem) in **Settings → Ignored alerts**.
 
-## No alert when a network went offline
-
-Installs from before this was fixed have **Network offline** set to **Show in Health**. Set it to **Show and notify** in **Settings → Checks** to get an alert.
-
 ## The map is empty, or a device is missing from it
 
 - The map needs a routing scan. Choose **Run routing scan** and wait; it can take several minutes.

@@ -25,6 +25,12 @@ Checks skip the coordinator and removed devices.
 | `replacement` | Possible replacement | Info | It has the same name as a removed device it isn't linked to. See [Replacements](Devices-and-History#replacements). |
 | `network_offline` | Network offline | Warning | Zigbee2MQTT or its coordinator has stopped responding for 2 minutes. |
 | `restart_required` | Restart needed | Info | Zigbee2MQTT says it needs a restart to apply a settings change. |
+| `flapping` | Flapping | Warning | It went offline 4 or more times, or left the network twice, in the last 24 hours, even if each drop was too short for the Offline check. |
+| `chatty` | Chatty device | Warning or Info | Warning when it averages more than `chatty_per_hour` messages an hour (default 1200) over 6 hours. Info when it sends 5 times its usual rate, and at least 360 an hour. |
+| `battery_drain` | Battery draining fast | Warning | Its battery fell at least 3 times faster over the last 14 days than its rate since the last battery change. Needs about 5 weeks of history. |
+| `binding_lost` | Binding lost | Warning | A binding (to another device, a group, or the coordinator for reporting) disappeared and didn't come back within 10 minutes. |
+| `single_point` | Single point of failure | Info | In the latest routing scan, it's a router that is the only path to the coordinator for other routers. |
+| `coordinator_backup` | Coordinator backup | Warning | Zigbee2MQTT's `coordinator_backup.json` is missing, has no network key, doesn't match the running channel or PAN ID, or is more than 3 days old while Zigbee2MQTT has been running for over a day. Only checked when the Zigbee2MQTT data folder is inside the Home Assistant config folder. |
 
 Three more are events rather than ongoing problems. They never show on the Health tab, only as alerts:
 
@@ -34,7 +40,7 @@ Three more are events rather than ongoing problems. They never show on the Healt
 | `left` | Device left | A device leaves one of your networks. |
 | `interview_failed` | Interview failed | A newly joined device couldn't be identified. |
 
-Turn checks off, or choose which send alerts, on **Settings → Checks**. See [Configuration](Configuration#checks).
+Turn checks off, or choose which send alerts, on **Settings → Checks**. See [Configuration](Configuration#checks). The last six in the first table (flapping to coordinator backup) show on the Health tab but don't send alerts until you set them to **Show and notify**.
 
 ## What to do about each
 
@@ -66,6 +72,30 @@ Choose **Link** if the new device really does replace the removed one. Otherwise
 
 Every device on that network is unreachable. Check the Zigbee2MQTT app is running and the coordinator has power and, for a network coordinator, a network connection. The alert clears itself when Zigbee2MQTT comes back.
 
+### Flapping
+
+A device that keeps dropping out usually has a weak or unstable link, a failing power supply, or a router nearby that keeps restarting. Check its signal on the [network map](Network-Map), and check whether the router it uses is flapping too.
+
+### Chatty device
+
+A device sending hundreds of messages an hour slows the whole mesh. Raise its reporting interval, or set `debounce` or `throttle` for it in Zigbee2MQTT. If it's only chattier than usual, something changed: a stuck sensor, a reporting setting, or an automation sending it commands in a loop.
+
+### Battery draining fast
+
+The problem names the router the device connects through and its link quality. A weak link makes the device keep retrying, which drains the battery. Move it to a closer router, or check for a sensor stuck reporting.
+
+### Binding lost
+
+A switch or remote that stopped controlling its light has usually lost its binding. If the lost binding was to the coordinator, choose **Reconfigure**: it re-creates the reporting bindings. Otherwise re-create it on the device's **Bind** tab in Zigbee2MQTT. If you removed it on purpose, choose **It was intended** to dismiss it. Bindings you remove with Zigbee2MQTT's Unbind are logged but never flagged.
+
+### Single point of failure
+
+Other routers reach the coordinator only through this one. If it loses power, they and the battery devices behind them have to find another way in. A router placed between them and the rest of the mesh gives them a second path. The same advice is on the [network map](Network-Map#advice).
+
+### Coordinator backup
+
+Without a current `coordinator_backup.json`, a replacement coordinator can't take over the network and every device has to be re-paired. Zigbee2MQTT writes the file itself and normally refreshes it at least daily, so an old one means writing it is failing: check the Zigbee2MQTT log. A backup for a different channel or PAN ID is left over from an older network. Restarting Zigbee2MQTT writes a fresh one.
+
 ## Ignoring a problem
 
 Choose **Ignore** on a problem to stop flagging it for that device, for 1 day, 7 days, 30 days or forever. Other devices and other checks aren't affected. **Settings → Ignored alerts** lists everything you've ignored, with a button to stop ignoring each one.
@@ -75,7 +105,7 @@ Choose **Ignore** on a problem to stop flagging it for that device, for 1 day, 7
 Above the list of problems, the Health tab has:
 
 - **Network health**: how alerts are being sent, your thresholds, and when each network was last scanned, with buttons for the alert settings and a routing scan.
-- **Coordinators**: for each network, whether Zigbee2MQTT is online, its version, the coordinator type and firmware, channel and PAN ID, how long Zigbee2MQTT has been running, memory use, outages and restarts in the last 7 days, and the last outage.
+- **Coordinators**: for each network, whether Zigbee2MQTT is online, its version, the coordinator type and firmware, channel and PAN ID, how long Zigbee2MQTT has been running, memory use, outages and restarts in the last 7 days, the last outage, and the coordinator backup's age and device count.
 - **Radio channels**: your Zigbee channels against the Wi-Fi channels you've entered. See [Network map](Network-Map#radio-channels).
 - **Batteries to buy**: see [Batteries](Batteries#shopping-list).
 

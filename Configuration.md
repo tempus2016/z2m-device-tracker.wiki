@@ -56,6 +56,7 @@ The default `notify_checks` are `battery_low`, `frozen`, `interview_failed`, `jo
 | `offline_alert_minutes` | `60` | 0–10080 | How long Zigbee2MQTT must report a device unavailable before it's flagged. |
 | `frozen_alert_hours` | `24` | 0–720 | How long a reading can stay identical, while the device keeps reporting, before it counts as frozen. `0` turns the check off. |
 | `battery_alert_percent` | `15` | 0–100 | Battery level at or below which a device is flagged. |
+| `chatty_per_hour` | `1200` | 60–36000 | Messages an hour, averaged over 6 hours, above which a device is flagged as chatty. |
 
 ## Routing scan and radio
 
