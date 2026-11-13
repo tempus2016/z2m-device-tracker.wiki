@@ -43,7 +43,7 @@ The device's [Trends](Devices-and-History#trends) tab draws the battery level ov
 
 ![Batteries to buy on the Health tab](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/batteries.png)
 
-**Batteries to buy** on the Health tab groups devices whose batteries will need changing soon by battery type, with the total number of cells for each. A device counts when:
+**Batteries to buy** on the Health tab groups devices whose batteries will need changing soon by battery type, with the total number of cells needed for each. A device counts when:
 
 - its estimate is 60 days or less; or
 - it reports low battery; or
@@ -54,3 +54,18 @@ When you record a replacement (in the app, from Home Assistant, or in Battery No
 The [weekly summary](Alerts-and-Notifications#weekly-summary) and the [summary card](Integration-and-Card#summary-card) include the same list. With the integration, it's also a Home Assistant [to-do list](Integration-and-Card#battery-to-do-list): tick an item when you've changed those batteries. A [calendar](Integration-and-Card#battery-calendar) shows each device's predicted replacement date.
 
 Devices without a battery type are grouped as **Unknown type**, so add types to make the list useful.
+
+## Battery stock
+
+![Batteries to buy, with spares in stock and how many to buy](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/battery-stock.png)
+
+The **Batteries to buy** card also keeps count of the spare batteries you have. Each battery type has a row with **In stock**, **Needed** and what to buy: **Buy 3**, or **Enough** when your spares cover it. The card's subtitle sums it up, for example "Buy 2× CR2032, 4× AAA for the next 60 days", or "Your spares cover the next 60 days".
+
+- Use the − and + buttons in **In stock** to change the count by one.
+- To add a type that isn't listed, type it under the table (for example `CR2450`), enter how many, and choose **Add**. Types are matched without regard to case, so `aaa` counts as `AAA`.
+- Types you have in stock but don't need yet stay on the list, with nothing needed.
+- **Unknown type** has no stock count.
+
+When you record a battery change, the batteries come out of stock: as many as the device takes, never below zero. That happens for a change dated in the last 3 days, recorded in any of the ways [listed above](#replacement-records). If the same change is recorded twice within 3 days, for example by hand and then detected from the level jump, stock is only taken once. If you delete the replacement record, its batteries go back into stock.
+
+The stock is kept in the app's data, so it's in the backup. With the integration, each item on the [battery to-do list](Integration-and-Card#battery-to-do-list) starts with how many are needed and how many are in stock.

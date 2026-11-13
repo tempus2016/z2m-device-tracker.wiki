@@ -68,11 +68,13 @@ The integration adds these actions for automations and scripts. Pick the device 
 | Action | What it does | Fields |
 | --- | --- | --- |
 | `z2m_tracker.battery_replaced` | Records a battery change. Also updates Battery Notes when it tracks the device. | `device_id`; `date` (default today); `battery_type`, to save the type at the same time |
-| `z2m_tracker.mute_device` | Stops the tracker flagging problems with a device, the same as **Ignore** in the app. | `device_id`; `checks` (default all); `duration` (default until you unmute it in the app) |
+| `z2m_tracker.mute_device` | Stops the tracker flagging problems with a device, the same as **Ignore** in the app. | `device_id`; `checks` (default all, any device check including `late`, `router_hopping` and `slow_router`); `duration` (default until you unmute it in the app) |
 | `z2m_tracker.run_network_scan` | Starts a [routing scan](Network-Map#routing-scans). | `base_topic` (default every network) |
 | `z2m_tracker.reconfigure` | Reconfigures a device. Wake a battery device first. | `device_id` |
 | `z2m_tracker.ota_update` | Installs a [firmware update](Firmware-Updates). Leave out the device to install every available update. Returns which devices were queued and which failed. | `device_id` |
 | `z2m_tracker.add_note` | Adds a line to the end of a device's note. | `device_id`; `text` |
+| `z2m_tracker.pause_alerts` | [Pauses alerts](Alerts-and-Notifications#pause-alerts), the same as **⋮ → Pause alerts** in the app. Health still lists problems; those still there when the pause ends are sent once. | `minutes` (1–43200; leave empty to pause until you resume) |
+| `z2m_tracker.resume_alerts` | Ends a pause now. Problems found during the pause that are still there are sent. | none |
 | `z2m_tracker.import_history` | Scans Zigbee2MQTT's files and Home Assistant's registries again for older devices and names. The same as **Settings → Import history** in the app. See [Importing older history](Backup-and-Data#importing-older-history). Returns `devices_found`, `new_devices` and `new_events`. | none |
 
 Wrong input, such as a device that isn't from Zigbee2MQTT, stops the action with a message that says what was wrong.
@@ -104,11 +106,47 @@ actions:
         days: 2
 ```
 
+### Example: pause alerts during Zigbee work
+
+Turn a helper on before you work on Zigbee2MQTT, and off when you're done:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: input_boolean.zigbee_maintenance
+    to: "on"
+    id: start
+  - trigger: state
+    entity_id: input_boolean.zigbee_maintenance
+    to: "off"
+    id: stop
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: start
+        sequence:
+          - action: z2m_tracker.pause_alerts
+            data:
+              minutes: 240
+      - conditions:
+          - condition: trigger
+            id: stop
+        sequence:
+          - action: z2m_tracker.resume_alerts
+```
+
+The 4-hour limit means alerts come back even if you forget to turn the helper off.
+
 ## The cards
 
 The integration loads the cards for you; there's no dashboard resource to add. Add them from the card picker or in YAML. Each one has a visual editor. Tapping a device opens it in the Zigbee Tracker sidebar.
 
 All four take an optional `panel` option, the sidebar page they link to. Only set it if the link is wrong.
+
+The cards follow your Home Assistant profile language, in the same languages as the sidebar (see [Language](Configuration#language)). They read the app's translation files through the integration, so they need app 1.2.0 or newer as well. With an older app they stay in English.
+
+Cards added before 1.2.0 saved an English title in their settings. To get the translated title, open the card's editor and clear the **Title** field. The defaults in the tables below are the English titles.
 
 ### Summary card
 
@@ -186,6 +224,8 @@ show_weak_spots: true
 ## Repairs
 
 The integration copies the app's warnings, and every check you've set to **Show and notify**, into **Settings → Repairs**, next to the rest of your system's issues. Each one is titled `Zigbee: <device> - <problem>` and links to the Zigbee Tracker. It clears itself when the problem is fixed.
+
+Repairs stays empty while **Send alerts** is off in the app. When a router goes offline, the devices behind it are grouped under the router's issue, the same as in the app. See [Router outages](Alerts-and-Notifications#router-outages).
 
 ### Fixing a problem from Repairs
 

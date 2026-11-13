@@ -19,12 +19,30 @@ Add its base topic to `base_topics` and restart the app. Each instance needs its
 - Alerts are for new problems only. A problem that was already there when you turned alerts on doesn't alert. See [When alerts are sent](Alerts-and-Notifications#when-alerts-are-sent).
 - For a notify action, check the name works in **Developer tools → Actions**, for example `notify.mobile_app_your_phone`.
 - Check the problem isn't [ignored](Health-Checks#ignoring-a-problem) in **Settings → Ignored alerts**.
+- Check alerts aren't paused. A banner on every tab says when the pause ends; **Resume now** ends it. See [Pause alerts](Alerts-and-Notifications#pause-alerts).
+- During [quiet hours](Alerts-and-Notifications#quiet-hours), alerts are held for the morning summary.
+- A device behind an offline router doesn't alert on its own. The router's alert covers it. See [Router outages](Alerts-and-Notifications#router-outages).
+- An Offline alert comes Zigbee2MQTT's availability timeout plus `offline_alert_minutes` after the device's last message: about 26 hours for a battery device with the defaults. The device's Health tab shows its own timing under **When this device alerts**.
 
 ## The map is empty, or a device is missing from it
 
 - The map needs a routing scan. Choose **Run routing scan** and wait; it can take several minutes.
 - If the scan times out, Zigbee2MQTT may be busy. Try again later; the nightly scan runs at a quiet hour.
 - Sleepy battery devices often miss scans. If one is always missing, check its signal.
+
+## A device says Stopped reporting, but it works
+
+Its [Expected reporting](Devices-and-History#expected-reporting) limit is shorter than the gaps between its messages. Some devices only report when a value changes. Open its Health tab, check how often it usually reports, and set the limit a little above that, or **Turn off**.
+
+## There's no Ping button, or Ping never replies
+
+- Only mains devices have **Ping**. Battery devices sleep, so they have none.
+- Ping, and the nightly reply times for routers, need Zigbee2MQTT 2.7 or newer.
+- If an online mains device shows "No reply in 10 s", try again, and check its signal on the [network map](Network-Map).
+
+## The Coordinators card shows no memory or MQTT traffic
+
+That comes from the health messages Zigbee2MQTT 2.5 and newer sends, every 10 minutes by default. Update Zigbee2MQTT, and check its health interval in Zigbee2MQTT under **Settings → Settings → Health → Interval**. Until the first message arrives, the card says there's no health data yet, and the [Zigbee2MQTT memory](Health-Checks#zigbee2mqtt-memory) check can't run.
 
 ## The tracker's entities aren't on my Zigbee devices
 
@@ -69,6 +87,12 @@ Battery devices need to be awake. Press a button on the device, then choose **Re
 ## The sidebar is in the wrong language
 
 It follows the language in your Home Assistant profile. To choose another, go to **Settings → Appearance & data → Language**. That choice is saved per browser, so set it on each one. If your language isn't available yet, the sidebar uses English. See [Language](Configuration#language).
+
+## A dashboard card is still in English
+
+- The cards need app 1.2.0 or newer as well as the integration. With an older app they stay in English.
+- A card added before 1.2.0 saved an English title. Open its editor and clear the **Title** field.
+- The cards follow your Home Assistant profile language, not the sidebar's **Language** setting.
 
 ## Still stuck
 

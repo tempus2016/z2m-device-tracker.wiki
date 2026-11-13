@@ -34,11 +34,11 @@ Tick what the new device takes over. Anything the old device doesn't have is gre
 | **Bindings** | The old device's bindings to other devices and groups are re-created on the new one. Bindings to the coordinator are left out, because Zigbee2MQTT sets those up itself. Only possible when both devices are on the same network. |
 | **Notes and asset details** | The note and asset fields are copied. The serial number isn't. If the new device already has a note, the old one is added below it. Asset fields the new device already has are kept. |
 | **Battery record** | The battery type, count and replacement dates. Off by default, because a new device comes with a fresh battery. |
-| **Remove the old device** | Force-removes the old device from Zigbee2MQTT. Its history in the tracker is kept. Already done for a removed device. |
+| **Remove the old device** | Force-removes the old device from Zigbee2MQTT. Its history in the tracker is kept. Starts ticked only when the old device is offline, and shows in red while it's ticked. Already done for a removed device. |
 
 Zigbee2MQTT won't allow two devices with the same name. If you keep **Name** ticked but untick **Remove the old device** while the old one is still in Zigbee2MQTT, the wizard warns you that the rename will fail.
 
-The two histories are linked whatever you choose.
+The two histories are linked whatever you choose. If the old device was a [critical device](Alerts-and-Notifications#critical-devices), the new one is marked critical too.
 
 ## Step 3: Apply
 

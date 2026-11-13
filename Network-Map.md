@@ -17,6 +17,16 @@ Each map has two layouts. Switch between them with **Graph** and **Floor plan** 
 - **Graph** draws the mesh as dots and lines, placed by how the devices connect.
 - **Floor plan** groups the devices by Home Assistant floor and area, so you can see which rooms have a weak connection.
 
+### Names
+
+**Names** above the map sets which device names are drawn, on both layouts:
+
+- **All**: every device.
+- **Routers only**: names on routers. Battery devices show as a dot.
+- **Off**: no names, just the dots.
+
+A device you select still shows its name, and so do the devices it links to (on the graph) or the devices on its route (on the floor plan). With a mouse, pointing at a device shows its name too. Your browser remembers the choice.
+
 ### Graph
 
 ![The network map with routers, battery devices, link quality and advice](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/map.png)
@@ -26,7 +36,7 @@ Each map has two layouts. Switch between them with **Graph** and **Floor plan** 
 - **Dashed lines**: links between routers. By default only the strongest are drawn; **All router links** shows every one.
 - **Line colour**: link quality (LQI). Higher is better; up to 255.
 
-Drag dots to rearrange them, drag the background to pan, and scroll to zoom. **Reset layout** puts everything back. Click a dot to see that device's links, or open the device.
+Drag dots to rearrange them, drag the background to pan, and scroll to zoom. On a phone, pinch with two fingers to zoom. **Reset layout** puts everything back. Click a dot to see that device's links, or open the device.
 
 The map spreads big networks out to fit the space, and zooms to fit the whole network when it first opens.
 
@@ -50,10 +60,16 @@ Devices are grouped by Home Assistant floor, top floor first, then by area. Area
 
 - **Solid lines** run from each battery device to the router it uses in the scan.
 - **Dashed lines** run from each router to its strongest link towards the coordinator. The legend calls this **Likely route**: Zigbee2MQTT doesn't report a router's route, so the tracker works it out from the scan.
-- **Line colour** is link quality, as on the graph.
+- **Line colour** is link quality, as on the graph. Each dot is also coloured by its own link quality, and routers have bigger dots.
 - An area where every link is weak (LQI below 50) is flagged, with the router they all go through when there's only one.
 
-Select a device to highlight its links and see the same details as on the graph. Devices that weren't in the scan show without a line.
+**Links** above the floor plan sets which lines are drawn:
+
+- **Problems** (the default): only weak links and links to a router on another floor. This keeps a big network readable.
+- **All**: every line.
+- **Off**: no lines.
+
+Point at a room to see the links leaving it; the rest of the plan fades. Select a device to highlight its route to the coordinator and see the same details as on the graph. Devices that weren't in the scan show without a line. Your browser remembers the **Links** choice.
 
 Set areas on your devices, and floors on your areas, in Home Assistant to get the most out of it. A device's new area shows within a few seconds of changing it in Home Assistant. A change to an area's floor shows after you reload the Zigbee Tracker page.
 

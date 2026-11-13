@@ -2,6 +2,8 @@
 
 Most settings live on the app's **Settings** tab in the sidebar. The firmware update options are on the **Updates** tab. Changes there take effect straight away and are saved back to the app's configuration, so the two always match.
 
+The Settings tab is long on a phone. A row of chips at the top jumps to each section.
+
 Two options can only be set on the app's **Configuration** tab (**Settings → Apps → Z2M Device Tracker → Configuration**): `base_topics` and `z2m_panels`. Restart the app after changing either.
 
 ## Networks
@@ -30,13 +32,17 @@ With panels set, **Settings → Networks** shows a button that opens each Zigbee
 
 | Option | Default | Settings tab | What it does |
 | --- | --- | --- | --- |
-| `alerts_enabled` | `true` | Send alerts | Master switch. Off sends nothing, including the weekly summary, but keeps your other choices. |
+| `alerts_enabled` | `true` | Send alerts | Master switch. Off sends nothing, including the weekly summary, but keeps your other choices. With the integration, Settings → Repairs stays empty while it's off. |
 | `persistent_notifications` | `true` | Home Assistant notifications | Shows alerts in Home Assistant's notification panel. They clear themselves when the problem is fixed. |
 | `fire_events` | `true` | Automation event | Fires a `z2m_tracker_alert` event for each alert. |
 | `notify_service` | empty | Mobile notifications | Also sends alerts to a notify action, for example `notify.mobile_app_your_phone`. |
 | `alert_on_join` | `true` | (Device joined check) | Alerts when a new device joins. Same as setting **Device joined** to **Notify**. |
+| `quiet_hours` | `false` | Quiet hours | Holds alerts during quiet hours and sends one summary when they end. Critical devices still alert straight away. |
+| `quiet_start` / `quiet_end` | `23:00` / `07:00` | From … to | Quiet hours as `HH:MM`, in the app's time zone. The window can cross midnight. |
 
-See [Alerts and notifications](Alerts-and-Notifications) for what each alert contains.
+See [Alerts and notifications](Alerts-and-Notifications) for what each alert contains, and [Quiet hours](Alerts-and-Notifications#quiet-hours) for the summary.
+
+To pause alerts for a while, for example during Zigbee2MQTT work, use **⋮ → Pause alerts**. It isn't an option; see [Pause alerts](Alerts-and-Notifications#pause-alerts).
 
 ## Checks
 
@@ -49,16 +55,34 @@ See [Alerts and notifications](Alerts-and-Notifications) for what each alert con
 
 On the Settings tab each check has one dropdown: **Off**, **Show in Health** or **Show and notify**. Event checks (joined, left, interview failed) only have **Off** and **Notify**.
 
-The default `notify_checks` are `battery_low`, `frozen`, `interview_failed`, `joined`, `left`, `network_offline`, `offline`, `silent`, `unidentified` and `weak_signal`. Every other check shows on the Health tab only. The check keys are listed on [Health checks](Health-Checks#the-checks).
+The default `notify_checks` are `battery_low`, `frozen`, `interview_failed`, `joined`, `late`, `left`, `network_offline`, `offline`, `pairing_open`, `silent`, `unidentified` and `weak_signal`. Every other check shows on the Health tab only. The check keys are listed on [Health checks](Health-Checks#the-checks).
+
+`late` and `pairing_open` are new in 1.2.0. An existing install gets each one switched on once, when it updates. If you turn either off afterwards, it stays off.
 
 ## Thresholds
 
-| Option | Default | Range | What it does |
-| --- | --- | --- | --- |
-| `offline_alert_minutes` | `60` | 0–10080 | How long Zigbee2MQTT must report a device unavailable before it's flagged. |
-| `frozen_alert_hours` | `24` | 0–720 | How long a reading can stay identical, while the device keeps reporting, before it counts as frozen. `0` turns the check off. |
-| `battery_alert_percent` | `15` | 0–100 | Battery level at or below which a device is flagged. |
-| `chatty_per_hour` | `1200` | 60–36000 | Messages an hour, averaged over 6 hours, above which a device is flagged as chatty. |
+| Option | Default | Range | Settings tab | What it does |
+| --- | --- | --- | --- | --- |
+| `offline_alert_minutes` | `60` | 0–10080 | Offline alert delay | Extra wait after Zigbee2MQTT marks a device offline, before it's flagged. Zigbee2MQTT only marks it offline after its own timeout (10 min for mains devices, 25 h for battery devices by default), so with `60` a mains device alerts about 70 min after its last message. See [When a device alerts](Alerts-and-Notifications#when-a-device-alerts). |
+| `critical_offline_minutes` | `5` | 0–1440 | Critical device offline for | The same, for devices marked **Critical device** on their Info tab. See [Critical devices](Alerts-and-Notifications#critical-devices). |
+| `frozen_alert_hours` | `24` | 0–720 | Reading unchanged for | How long a reading can stay identical, while the device keeps reporting, before it counts as frozen. `0` turns the check off. |
+| `battery_alert_percent` | `15` | 0–100 | Low battery at | Battery level at or below which a device is flagged. |
+| `chatty_per_hour` | `1200` | 60–36000 | Chatty above | Messages an hour, averaged over 6 hours, above which a device is flagged as chatty. |
+
+A device can have its own low battery level and frozen reading time, on its **Health** tab under **Limits for this device**. See [Limits for one device](Devices-and-History#limits-for-one-device).
+
+### Expected reporting for many devices
+
+[Expected reporting](Devices-and-History#expected-reporting) is set per device, on its Health tab. To set it for many devices at once, go to **Settings → Thresholds → Expected reporting** and select **Set for many devices…**.
+
+1. Pick **Mains devices**, **Battery devices** or both. **Only devices with no setting** lists only devices that don't have one yet.
+2. Pick a multiplier: 2×, 3×, 5× or 10×. Each device gets its **Usual gap** between messages times the multiplier, rounded up to a tidy value such as 3 min, 30 min or 6 h. The usual gap comes from the last week's message counts, or the last 6 hours for a device with less history.
+3. Untick any device you want to leave alone, then select **Apply**. **Turn off** clears the setting on the ticked devices instead.
+
+Some devices start unticked:
+
+- **reports on change**: devices that only send when something happens, such as door sensors, buttons and plain switches. A device counts as this when it has no regular reading (temperature, humidity, pressure, power, energy, air quality, light level or soil moisture).
+- **not enough data**: devices with too few messages to tell how often they report.
 
 ## Routing scan and radio
 
@@ -106,7 +130,7 @@ These are on the Settings tab but are stored per browser, not in the app:
 - **Language** (in **Appearance & data**): see below.
 - **Device details**: open a device in a side panel next to the list (wide screens) or in a pop-up dialog. Phones always use the dialog.
 
-The Map tab also remembers, per browser, whether you last used **Graph** or **Floor plan** and which legend groups you were showing.
+The Map tab also remembers, per browser, whether you last used **Graph** or **Floor plan**, which legend groups you were showing, and your **Names** and **Links** choices.
 
 ## Language
 
@@ -116,10 +140,22 @@ The sidebar uses the language in your Home Assistant profile. To use a different
 
 Dates, times and "2 days ago" follow the same language.
 
-English is the only language that ships so far. If your language isn't there, the sidebar stays in English. Any text a translation leaves out also shows in English.
+The sidebar comes in English, Čeština (Czech), Deutsch (German), Español (Spanish), Français (French), Italiano (Italian), Nederlands (Dutch), Polski (Polish), Português (Brasil) (Brazilian Portuguese), Русский (Russian), Svenska (Swedish) and 简体中文 (Simplified Chinese). The picker shows each language by its own name. A regional language picks the closest one: Portuguese (Portugal), for example, uses Brazilian Portuguese. If your language isn't there, the sidebar stays in English.
 
-Some text always stays in English: Home Assistant notifications, the weekly summary, alert events, and names and data that come from Zigbee2MQTT, such as models.
+The translations are machine-made, so corrections from native speakers are welcome. Text added in 1.2.0 itself, and any text a translation leaves out, shows in English.
+
+The same languages cover the app's options on its **Configuration** tab, and the integration's setup, options, actions and [dashboard cards](Integration-and-Card#the-cards). Those follow your Home Assistant profile language.
+
+Some text always stays in English: Home Assistant notifications, the weekly summary, alert events, the names of the sensors the app adds to each device, and names and data that come from Zigbee2MQTT, such as models.
 
 ### Adding a language
 
-Translations are JSON files in the app, one per language. To add one, copy `z2m_tracker/app/www/i18n/en.json`, name it after Home Assistant's language code (for example `de.json` or `pt-BR.json`), translate the values, and open a pull request. [CONTRIBUTING.md](https://github.com/tempus2016/z2m-device-tracker/blob/main/CONTRIBUTING.md#translating-the-sidebar) has the details, including plurals and placeholders.
+A language is three files, each copied from the English one next to it:
+
+| What | English source |
+| --- | --- |
+| The sidebar and the dashboard cards | `z2m_tracker/app/www/i18n/en.json` |
+| The app's options in Home Assistant | `z2m_tracker/translations/en.yaml` |
+| The integration: setup, options, actions, entities | `custom_components/z2m_tracker/translations/en.json` |
+
+Name each copy after Home Assistant's language code (for example `de` or `pt-BR`), translate the values, and open a pull request. To fix a translation, edit the existing file. [CONTRIBUTING.md](https://github.com/tempus2016/z2m-device-tracker/blob/main/CONTRIBUTING.md#translations) has the details, including plurals and placeholders.
