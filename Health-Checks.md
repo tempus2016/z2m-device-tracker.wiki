@@ -11,6 +11,8 @@ Checks skip the coordinator and removed devices.
 
 ## The checks
 
+![The Health tab: Needs attention and Worth a look lists, each with its fix](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/health-issues.png)
+
 | Key | Name | Severity | Flags a device when… |
 | --- | --- | --- | --- |
 | `offline` | Offline | Warning | Zigbee2MQTT reports it unavailable for longer than `offline_alert_minutes` (default 60). |
@@ -69,6 +71,8 @@ The interview didn't finish. Remove the device in Zigbee2MQTT and pair it again,
 Choose **Link** if the new device really does replace the removed one. Otherwise **Ignore** it.
 
 ### Network offline
+
+![Coordinator health for each network: version, firmware, channel, uptime and last outage](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/coordinators.png)
 
 Every device on that network is unreachable. Check the Zigbee2MQTT app is running and the coordinator has power and, for a network coordinator, a network connection. The alert clears itself when Zigbee2MQTT comes back.
 

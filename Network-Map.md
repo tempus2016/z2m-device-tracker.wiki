@@ -12,6 +12,8 @@ The last 40 scans of each network are kept.
 
 ## Reading the map
 
+![The network map with routers, battery devices, link quality and advice](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/map.png)
+
 - **Dots**: the coordinator, routers, battery devices, and devices that need attention, each in its own colour (see the legend).
 - **Solid lines**: which router each battery device uses.
 - **Dashed lines**: links between routers. By default only the strongest are drawn; **All router links** shows every one.
@@ -46,6 +48,8 @@ Once there's more than one scan, each map has **Showing** and **Compare with**:
 Use it to check a change worked. For example: add a smart plug, wait for the next nightly scan (or run one), then compare with the scan before.
 
 ## Radio channels
+
+![Zigbee channels drawn against Wi-Fi channels 1 and 6, with a warning for the channel beside Wi-Fi](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/radio.png)
 
 The Health tab's **Radio channels** card shows each network's Zigbee channel against the 2.4 GHz Wi-Fi channels you've entered in **Settings → Routing scan → Wi-Fi channels**. Your router's Wi-Fi settings show which channel it uses.
 

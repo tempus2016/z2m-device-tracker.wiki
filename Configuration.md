@@ -40,6 +40,8 @@ See [Alerts and notifications](Alerts-and-Notifications) for what each alert con
 
 ## Checks
 
+![Settings → Checks: Off, Show in Health, or Show and notify for each check](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/checks.png)
+
 | Option | Default | What it does |
 | --- | --- | --- |
 | `disabled_checks` | empty | Checks to turn off completely. |

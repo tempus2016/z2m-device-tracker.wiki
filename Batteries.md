@@ -38,6 +38,8 @@ No estimate is made while the level is flat or rising, because many devices repo
 
 ## Shopping list
 
+![Batteries to buy on the Health tab](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/batteries.png)
+
 **Batteries to buy** on the Health tab groups devices whose batteries will need changing soon by battery type, with the total number of cells for each. A device counts when:
 
 - its estimate is 60 days or less; or

@@ -4,6 +4,8 @@ The **Devices** tab lists every device the tracker knows about, including ones t
 
 ## The device list
 
+![The device list with search, filter chips and area grouping](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/devices.png)
+
 Search matches names, former names, models, manufacturers, areas and IEEE addresses. The filter chips narrow the list:
 
 | Filter | Shows |
@@ -18,6 +20,8 @@ Search matches names, former names, models, manufacturers, areas and IEEE addres
 **Group by area** splits the list by room. Click a column heading to sort by name, area, model, status, battery, signal or last seen. On a wide screen, the arrow keys move up and down the list while the side panel is open.
 
 ## A device's details
+
+![A device's History tab: its names and logbook](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/device-history.png)
 
 Open a device to see its tabs:
 
@@ -61,6 +65,8 @@ The **Notes** tab has a free-text note (up to 2000 characters) and asset fields:
 
 ## Replacements
 
+![A re-paired sensor offered as a possible replacement for the removed device with the same name](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/device-link.png)
+
 When you replace a broken device and give the new one the same name, the tracker notices that a removed device had that name and shows **Possibly replaces …** with a **Link** button. Linking:
 
 - shows the old device's history on the new one;
@@ -70,5 +76,7 @@ When you replace a broken device and give the new one the same name, the tracker
 You can unlink them again from the new device.
 
 ## Removed devices
+
+![The Activity tab, a day-by-day log of joins, renames, removals and outages](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/activity.png)
 
 A device that leaves stays in the tracker with status **removed**, along with its names, notes and history. That's how a device that rejoins later as `0x…` can still be recognised: its IEEE address doesn't change, so it picks up its old record.

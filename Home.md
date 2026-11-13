@@ -36,6 +36,8 @@ It comes in two parts, both in the [same repository](https://github.com/tempus20
 
 ## The sidebar at a glance
 
+![The Devices tab in dark mode: every device with its area, model, status, battery and signal](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/devices-dark.png)
+
 | Tab | What's on it |
 | --- | --- |
 | **Devices** | Every device, current and removed, with search and filters. Open one for its details, history, battery and notes. |
