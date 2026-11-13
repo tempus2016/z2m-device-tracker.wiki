@@ -9,7 +9,7 @@ It comes in two parts, both in the [same repository](https://github.com/tempus20
 | Part | What it does |
 | --- | --- |
 | **App** | Listens to Zigbee2MQTT over MQTT, keeps the history, runs the health checks and sends alerts. Opens as **Zigbee Tracker** in the sidebar. Required. |
-| **Integration** | Optional. Adds summary sensors, an `import_history` action, a dashboard card and Repairs issues. |
+| **Integration** | Optional. Adds summary sensors, a battery to-do list and calendar, actions for automations, dashboard cards and Repairs issues you can fix from Home Assistant. |
 
 ## Start here
 
@@ -21,10 +21,13 @@ It comes in two parts, both in the [same repository](https://github.com/tempus20
 | Understand a health warning | [Health checks](Health-Checks) |
 | Get alerts on my phone or in automations | [Alerts and notifications](Alerts-and-Notifications) |
 | See which router each device uses | [Network map](Network-Map) |
+| Update device firmware, or let it happen overnight | [Firmware updates](Firmware-Updates) |
 | Pair a device, or move it to a closer router | [Pairing and moving devices](Pairing-and-Moving-Devices) |
+| Swap a dead device for a new one | [Replacing a device](Replacing-a-Device) |
 | Know which batteries to buy | [Batteries](Batteries) |
 | Use tracker data in automations | [Home Assistant entities](Home-Assistant-Entities) |
-| Add the dashboard card | [Integration and card](Integration-and-Card) |
+| Add a dashboard card, the battery to-do list or actions | [Integration and card](Integration-and-Card) |
+| Use the sidebar in my language | [Configuration](Configuration#language) |
 | Back up or export the history | [Backup and data](Backup-and-Data) |
 | Fix something that isn't working | [Troubleshooting](Troubleshooting) |
 
@@ -40,8 +43,9 @@ It comes in two parts, both in the [same repository](https://github.com/tempus20
 
 | Tab | What's on it |
 | --- | --- |
-| **Devices** | Every device, current and removed, with search and filters. Open one for its details, history, battery and notes. |
+| **Devices** | Every device, current and removed, with search and filters. Open one for its details, history, long-range trends, battery and notes. |
 | **Health** | Everything that needs attention, plus coordinator health, radio channels and batteries to buy. |
+| **Updates** | Every device with a firmware update, installed one at a time, with an optional overnight window. See [Firmware updates](Firmware-Updates). |
 | **Activity** | A day-by-day log of joins, leaves, renames, removals, outages and battery changes. |
-| **Map** | Interactive mesh map from the routing scan, with advice and before/after comparison. |
-| **Settings** | Notifications, checks, thresholds, routing scan, entities, backup, import and export. |
+| **Map** | Interactive mesh map from the routing scan, or a floor plan grouped by Home Assistant floor and area, with advice and before/after comparison. |
+| **Settings** | Notifications, checks, thresholds, routing scan, entities, language, backup, import and export. |

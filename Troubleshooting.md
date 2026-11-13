@@ -46,6 +46,30 @@ The integration loads the card. Check the integration is set up and loaded, then
 
 Battery devices sleep and miss requests. Press a button on the device just before you try, and keep it close to a router. The error from Zigbee2MQTT is shown in the message and in the device's logbook.
 
+## A firmware update was skipped
+
+The **Updates** tab says why next to the device:
+
+- **Battery below 30%** (or your minimum) or **Battery is low**: change the battery, or choose **Update anyway**. See [Low batteries](Firmware-Updates#low-batteries).
+- **Device is offline**: bring it back online, then **Try again**.
+
+If the overnight run doesn't seem to start, check the line at the top of the Updates tab. It says when the next run is, or that the window isn't valid. See [Overnight updates](Firmware-Updates#overnight-updates).
+
+## An area or name doesn't match Home Assistant
+
+The tracker follows Home Assistant's device and area registries and catches up within about 5 seconds of a change. If it doesn't:
+
+- Check the app's log for `Watching Home Assistant's device registry for changes`. If it says the watch was lost, it retries every 30 seconds, and re-reads everything every 6 hours anyway.
+- The device must be in Home Assistant. A Zigbee device Home Assistant doesn't know about has no area to follow.
+
+## A binding won't restore
+
+Battery devices need to be awake. Press a button on the device, then choose **Restore** straight away. A binding to a group fails if the group no longer exists in Zigbee2MQTT. The reason is shown at the bottom of the screen.
+
+## The sidebar is in the wrong language
+
+It follows the language in your Home Assistant profile. To choose another, go to **Settings → Appearance & data → Language**. That choice is saved per browser, so set it on each one. If your language isn't available yet, the sidebar uses English. See [Language](Configuration#language).
+
 ## Still stuck
 
-[Open an issue](https://github.com/tempus2016/z2m-device-tracker/issues/new/choose) with the app version, what you expected, what happened, and the relevant lines from the app's log.
+[Open an issue](https://github.com/tempus2016/z2m-device-tracker/issues/new/choose) with the app version, what you expected, what happened, and the relevant lines from the app's log. If you use the integration, attach its [diagnostics](Integration-and-Card#diagnostics) file.

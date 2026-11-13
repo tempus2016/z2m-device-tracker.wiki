@@ -27,8 +27,9 @@ Open a device to see its tabs:
 
 | Tab | What's on it |
 | --- | --- |
-| **Info** | Model, manufacturer, firmware, power source, network, area, IEEE address, radio maker (worked out from the address, useful for devices Zigbee2MQTT couldn't identify), its traffic (messages an hour over the last 6 hours, its usual rate, messages in the last 24 hours, and Zigbee2MQTT's own message, leave and address-change counters), its current and lost bindings, and the device's capabilities. |
+| **Info** | Model, manufacturer, firmware, power source, network, area, IEEE address, radio maker (worked out from the address, useful for devices Zigbee2MQTT couldn't identify), its traffic (messages an hour over the last 6 hours, its usual rate, messages in the last 24 hours, and Zigbee2MQTT's own message, leave and address-change counters), its current and lost bindings (with **Restore** for lost ones), and the device's capabilities. |
 | **Health** | Current problems, signal over the last 7 days, availability and 30-day uptime, monitored readings, and routing from the last scan. |
+| **Trends** | Link quality and battery over 24 hours, 7, 30 or 90 days. See [Trends](#trends). |
 | **History** | Every name the device has had, and its logbook: joins, leaves, renames, interviews, reconfigures, firmware updates, battery changes, and bindings added, removed, restored or unbound. |
 | **Battery** | Only for battery devices. See [Batteries](Batteries). |
 | **Notes** | Free-text notes and asset details. |
@@ -39,9 +40,35 @@ From a device you can:
 
 - **Reconfigure** it. Asks Zigbee2MQTT to re-send the device's reporting setup. This is the first fix for a [frozen reading](Health-Checks#frozen-reading).
 - **Rename or set area.** Renames the device in Zigbee2MQTT (and its Home Assistant entities with it), and sets its area in Home Assistant. Names can't contain `+` or `#` or end with `/`.
-- **Check for a firmware update** and **update** it over the air. See [Pairing and moving devices](Pairing-and-Moving-Devices#firmware-updates).
-- **Move** it to another router. See [Pairing and moving devices](Pairing-and-Moving-Devices#moving-a-device-to-another-router).
+- **Check for firmware update** and **Update** it over the air. See [Firmware updates](Firmware-Updates).
+- **Change router**: move it to another router. See [Pairing and moving devices](Pairing-and-Moving-Devices#moving-a-device-to-another-router).
+- **Replace…** it with a new device, when it's offline, silent, unidentified or removed. See [Replacing a device](Replacing-a-Device).
 - **Forget** it. Deletes the device and all its history from the tracker. Only use this for a device you never want to see again: if it's still on the network, it's added back as new.
+
+### Restoring lost bindings
+
+A device's **Bindings** list on the Info tab shows its current bindings and any it has lost. Each lost binding has a **Restore** button, and **Restore all** appears when there are several. The same button is on the [Binding lost](Health-Checks#binding-lost) problem.
+
+Restoring asks Zigbee2MQTT to re-create the binding. It works for bindings to another device, to a group, or to the coordinator (which it does with a reconfigure). It asks you first, and can take up to a minute per binding. A battery device may be asleep, so press a button on it just before you confirm. The result shows at the bottom of the screen.
+
+## Trends
+
+![A device's Trends tab: link quality over 30 days with a daily min–max band, and battery with a replacement and a projection to 10 %](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/trends.png)
+
+The **Trends** tab shows how a device's signal and battery have changed. Pick **24 h**, **7 d**, **30 d** or **90 d**.
+
+- **Link quality (LQI)**: the hourly average for 24 h and 7 d, or the daily average for 30 d and 90 d, over a shaded band from each day's lowest to highest reading. A line marks the weak level (below 50).
+- **Battery** (battery devices only): the daily readings, a mark for each battery replacement, and a dashed projection to when it reaches 10 %. The 24 h range shows the last 7 days of battery, because devices report it about once a day.
+
+Under the charts are the average LQI for the range, the LQI trend (change per month, or **Steady**), and for battery devices the drain per month and the month it reaches 10 %. The projection uses the same [estimate](Batteries#estimates) as the Battery tab, so it needs two weeks of falling readings since the last battery change.
+
+## Names and areas from Home Assistant
+
+The tracker links each Zigbee device to its device in Home Assistant. For a linked device, the area and the name you gave it in Home Assistant come from Home Assistant.
+
+The tracker follows Home Assistant's device, area and entity registries as they change. Rename a device or change its area in Home Assistant, or pair a new one, and the tracker shows it within about 5 seconds. You don't need to restart the app.
+
+A device you've only just paired can have its area set straight away, from **Rename or set area** or the pairing dialog.
 
 ## What is recorded
 
@@ -51,7 +78,7 @@ For each device the tracker keeps:
 - **Hardware.** Model, manufacturer, firmware version and date, power source, device type (router or end device).
 - **Membership.** First seen, last seen, joins, leaves and the date it was removed.
 - **Availability.** Online and offline changes, and outages used for the 30-day uptime.
-- **Signal.** Hourly averages of link quality (LQI), kept for 14 days.
+- **Signal.** Hourly averages of link quality (LQI), kept for 14 days, and a daily average, minimum and maximum, kept for 90 days.
 - **Battery.** One reading a day, kept for 400 days, plus your replacement records.
 - **Bindings.** The current bindings Zigbee2MQTT reports, and any that disappeared. A binding removed with Zigbee2MQTT's Unbind is logged as unbound rather than lost. See [Binding lost](Health-Checks#binding-lost).
 - **Traffic.** Hourly message counts, for the message rates and the [chatty device](Health-Checks#chatty-device) check.
@@ -67,7 +94,9 @@ The **Notes** tab has a free-text note (up to 2000 characters) and asset fields:
 
 ![A re-paired sensor offered as a possible replacement for the removed device with the same name](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/device-link.png)
 
-When you replace a broken device and give the new one the same name, the tracker notices that a removed device had that name and shows **Possibly replaces …** with a **Link** button. Linking:
+The easiest way to swap a dead device for a new one is the [replacement wizard](Replacing-a-Device). It moves the name, area, bindings and notes for you, and links the two histories.
+
+If you replace a device yourself and give the new one the same name, the tracker notices that a removed device had that name and shows **Possibly replaces …** with a **Link** button. Linking:
 
 - shows the old device's history on the new one;
 - copies the note and asset details across if the new device has none;

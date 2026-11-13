@@ -1,6 +1,6 @@
 # Configuration
 
-Most settings live on the app's **Settings** tab in the sidebar. Changes there take effect straight away and are saved back to the app's configuration, so the two always match.
+Most settings live on the app's **Settings** tab in the sidebar. The firmware update options are on the **Updates** tab. Changes there take effect straight away and are saved back to the app's configuration, so the two always match.
 
 Two options can only be set on the app's **Configuration** tab (**Settings → Apps → Z2M Device Tracker → Configuration**): `base_topics` and `z2m_panels`. Restart the app after changing either.
 
@@ -69,6 +69,17 @@ The default `notify_checks` are `battery_low`, `frozen`, `interview_failed`, `jo
 
 See [Network map](Network-Map).
 
+## Firmware updates
+
+Set these under **Schedule** on the **Updates** tab.
+
+| Option | Default | Updates tab | What it does |
+| --- | --- | --- | --- |
+| `ota_window` | empty | Overnight updates | Time window for installing firmware updates automatically, as `HH:MM-HH:MM` in local time, for example `02:00-05:00`. It can cross midnight. Empty turns automatic updates off. |
+| `ota_min_battery` | `30` | Minimum battery | Battery level (0–100) below which battery devices are skipped by **Update now**, **Update all** and the overnight run. **Update anyway** overrides it for one device. |
+
+A start and end time that are the same aren't a valid window. See [Firmware updates](Firmware-Updates).
+
 ## Home Assistant entities
 
 | Option | Default | What it does |
@@ -92,4 +103,23 @@ See [Alerts and notifications](Alerts-and-Notifications#weekly-summary).
 These are on the Settings tab but are stored per browser, not in the app:
 
 - **Theme**
+- **Language** (in **Appearance & data**): see below.
 - **Device details**: open a device in a side panel next to the list (wide screens) or in a pop-up dialog. Phones always use the dialog.
+
+The Map tab also remembers, per browser, whether you last used **Graph** or **Floor plan** and which legend groups you were showing.
+
+## Language
+
+![Settings → Appearance & data → Language, set to Automatic](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/settings-language.png)
+
+The sidebar uses the language in your Home Assistant profile. To use a different one, pick it in **Settings → Appearance & data → Language**. **Automatic** goes back to following your profile. The choice is saved in your browser, so each browser can have its own.
+
+Dates, times and "2 days ago" follow the same language.
+
+English is the only language that ships so far. If your language isn't there, the sidebar stays in English. Any text a translation leaves out also shows in English.
+
+Some text always stays in English: Home Assistant notifications, the weekly summary, alert events, and names and data that come from Zigbee2MQTT, such as models.
+
+### Adding a language
+
+Translations are JSON files in the app, one per language. To add one, copy `z2m_tracker/app/www/i18n/en.json`, name it after Home Assistant's language code (for example `de.json` or `pt-BR.json`), translate the values, and open a pull request. [CONTRIBUTING.md](https://github.com/tempus2016/z2m-device-tracker/blob/main/CONTRIBUTING.md#translating-the-sidebar) has the details, including plurals and placeholders.

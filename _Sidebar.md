@@ -10,7 +10,9 @@
 - [Health checks](Health-Checks)
 - [Alerts and notifications](Alerts-and-Notifications)
 - [Network map](Network-Map)
+- [Firmware updates](Firmware-Updates)
 - [Pairing and moving devices](Pairing-and-Moving-Devices)
+- [Replacing a device](Replacing-a-Device)
 - [Batteries](Batteries)
 
 **Home Assistant**

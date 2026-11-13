@@ -48,11 +48,13 @@ Turn checks off, or choose which send alerts, on **Settings → Checks**. See [C
 
 ### Offline
 
-Check the device has power. For a battery device, check the battery. If it's a router, devices that route through it may go offline too. If it comes back and drops again, look at its signal on the [network map](Network-Map).
+Check the device has power. For a battery device, check the battery. If it's a router, devices that route through it may go offline too. If it comes back and drops again, look at its signal on the [network map](Network-Map). If it has died, [replace it](Replacing-a-Device).
+
+If the tracker has no record of when a device went offline, it counts from when it first sees the device offline, so the alert still comes. A recorded time is kept across app restarts.
 
 ### Not heard from
 
-Battery devices without availability tracking only show up as silent. Press a button on the device or replace its battery. If it still says nothing, re-pair it.
+Battery devices without availability tracking only show up as silent. Press a button on the device or replace its battery. If it still says nothing, re-pair it, or [replace it](Replacing-a-Device) with a new one.
 
 ### Frozen reading
 
@@ -65,6 +67,10 @@ The device is too far from its router, or something has changed nearby. The [net
 ### Unidentified device
 
 The interview didn't finish. Remove the device in Zigbee2MQTT and pair it again, close to the coordinator or a router.
+
+### Firmware update
+
+Install it from the **Updates** tab, or let the overnight run do it. See [Firmware updates](Firmware-Updates).
 
 ### Possible replacement
 
@@ -90,7 +96,7 @@ The problem names the router the device connects through and its link quality. A
 
 ### Binding lost
 
-A switch or remote that stopped controlling its light has usually lost its binding. If the lost binding was to the coordinator, choose **Reconfigure**: it re-creates the reporting bindings. Otherwise re-create it on the device's **Bind** tab in Zigbee2MQTT. If you removed it on purpose, choose **It was intended** to dismiss it. Bindings you remove with Zigbee2MQTT's Unbind are logged but never flagged.
+A switch or remote that stopped controlling its light has usually lost its binding. Choose **Restore** to re-create it. That works for bindings to another device, to a group, or to the coordinator (re-created with a reconfigure). If the device runs on battery, press a button on it just before you confirm. You can also restore one binding at a time from the device's Bindings list; see [Restoring lost bindings](Devices-and-History#restoring-lost-bindings). If you removed it on purpose, choose **It was intended** to dismiss it. Bindings you remove with Zigbee2MQTT's Unbind are logged but never flagged.
 
 ### Single point of failure
 

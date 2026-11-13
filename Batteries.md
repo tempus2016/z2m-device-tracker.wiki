@@ -20,6 +20,7 @@ Each battery device keeps a list of battery replacements, with the date, where t
 
 - you add one on the device's Battery tab (any date);
 - you press the device's **Battery replaced** button entity in Home Assistant (today's date);
+- you tick its battery type on the [battery to-do list](Integration-and-Card#battery-to-do-list), or call the `z2m_tracker.battery_replaced` [action](Integration-and-Card#actions) (needs the integration);
 - the tracker sees the battery level jump by 25 points or more, recorded as "Detected".
 
 If the device is also set up in Battery Notes, recording a replacement in the tracker also sets **Battery last replaced** in Battery Notes, so the two stay in step. The newer of the two dates is shown as last replaced.
@@ -36,6 +37,8 @@ Once a battery has at least five daily readings spread over two weeks since its 
 
 No estimate is made while the level is flat or rising, because many devices report in coarse steps.
 
+The device's [Trends](Devices-and-History#trends) tab draws the battery level over up to 90 days, with each replacement and the projection to 10%.
+
 ## Shopping list
 
 ![Batteries to buy on the Health tab](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/batteries.png)
@@ -46,6 +49,8 @@ No estimate is made while the level is flat or rising, because many devices repo
 - it reports low battery; or
 - its level is 25% or less and there isn't an estimate yet.
 
-The [weekly summary](Alerts-and-Notifications#weekly-summary) and the [dashboard card](Integration-and-Card#the-card) include the same list.
+When you record a replacement (in the app, from Home Assistant, or in Battery Notes), the device leaves the list until it next reports a battery level. If that reading is still low, it comes back. Replacements the tracker detected from a jump in the level don't count, because the new reading is already there.
+
+The [weekly summary](Alerts-and-Notifications#weekly-summary) and the [summary card](Integration-and-Card#summary-card) include the same list. With the integration, it's also a Home Assistant [to-do list](Integration-and-Card#battery-to-do-list): tick an item when you've changed those batteries. A [calendar](Integration-and-Card#battery-calendar) shows each device's predicted replacement date.
 
 Devices without a battery type are grouped as **Unknown type**, so add types to make the list useful.

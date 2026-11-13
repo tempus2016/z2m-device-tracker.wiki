@@ -10,7 +10,14 @@ Sleepy battery devices often miss a scan. That's normal; the advice lists them s
 
 The last 40 scans of each network are kept.
 
-## Reading the map
+## Graph or floor plan
+
+Each map has two layouts. Switch between them with **Graph** and **Floor plan** above the map. Your browser remembers the one you used last.
+
+- **Graph** draws the mesh as dots and lines, placed by how the devices connect.
+- **Floor plan** groups the devices by Home Assistant floor and area, so you can see which rooms have a weak connection.
+
+### Graph
 
 ![The network map with routers, battery devices, link quality and advice](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/map.png)
 
@@ -20,6 +27,35 @@ The last 40 scans of each network are kept.
 - **Line colour**: link quality (LQI). Higher is better; up to 255.
 
 Drag dots to rearrange them, drag the background to pan, and scroll to zoom. **Reset layout** puts everything back. Click a dot to see that device's links, or open the device.
+
+The map spreads big networks out to fit the space, and zooms to fit the whole network when it first opens.
+
+#### Showing one group
+
+![The graph with the Needs attention legend group selected: those devices stand out and the rest of the mesh is faded](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/map-filter.png)
+
+The legend groups are buttons: **Coordinator**, **Router**, **Battery device** and **Needs attention**. Each shows how many devices it has. Click one to show only that group. The devices they connect to stay on the map, faded, so you can still see where each one fits. The rest are hidden.
+
+Click more groups to add them, or click a selected group again to drop it. **Show all** goes back to the whole map. Your browser remembers the groups you chose.
+
+Each device is in exactly one group, matching its dot colour. A router or battery device that is offline, unidentified or has a warning counts as **Needs attention**.
+
+The filter only applies to the graph.
+
+### Floor plan
+
+![The floor-plan layout: devices grouped by floor and area, with lines to their routers and a weak area flagged](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/floor-plan.png)
+
+Devices are grouped by Home Assistant floor, top floor first, then by area. Areas without a floor are under **Other areas**, and devices without an area are under **Devices without an area**. If you don't use floors in Home Assistant, all the areas are listed together.
+
+- **Solid lines** run from each battery device to the router it uses in the scan.
+- **Dashed lines** run from each router to its strongest link towards the coordinator. The legend calls this **Likely route**: Zigbee2MQTT doesn't report a router's route, so the tracker works it out from the scan.
+- **Line colour** is link quality, as on the graph.
+- An area where every link is weak (LQI below 50) is flagged, with the router they all go through when there's only one.
+
+Select a device to highlight its links and see the same details as on the graph. Devices that weren't in the scan show without a line.
+
+Set areas on your devices, and floors on your areas, in Home Assistant to get the most out of it. A device's new area shows within a few seconds of changing it in Home Assistant. A change to an area's floor shows after you reload the Zigbee Tracker page.
 
 ## Advice
 

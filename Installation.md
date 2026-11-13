@@ -31,7 +31,7 @@ If your Zigbee2MQTT doesn't use the `zigbee2mqtt` base topic, or you run several
 
 ## The integration (optional)
 
-The integration adds five summary sensors, the `z2m_tracker.import_history` action and a dashboard card. See [Integration and card](Integration-and-Card) for what each one does.
+The integration adds five summary sensors, a battery to-do list and calendar, actions for automations, four dashboard cards, and Repairs issues you can fix from Home Assistant. See [Integration and card](Integration-and-Card) for what each one does.
 
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=tempus2016&repository=z2m-device-tracker&category=integration)
 
