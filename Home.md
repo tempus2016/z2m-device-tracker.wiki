@@ -9,7 +9,7 @@ It comes in two parts, both in the [same repository](https://github.com/tempus20
 | Part | What it does |
 | --- | --- |
 | **App** | Listens to Zigbee2MQTT over MQTT, keeps the history, runs the health checks and sends alerts. Opens as **Zigbee Tracker** in the sidebar. Required. |
-| **Integration** | Optional. Adds summary sensors, a battery to-do list and calendar, actions for automations, dashboard cards and Repairs issues you can fix from Home Assistant. |
+| **Integration** | Optional. Adds summary sensors, battery and maintenance to-do lists and calendars, actions for automations, dashboard cards and Repairs issues you can fix from Home Assistant. |
 
 ## Start here
 
@@ -28,10 +28,12 @@ It comes in two parts, both in the [same repository](https://github.com/tempus20
 | Pair a device, or move it to a closer router | [Pairing and moving devices](Pairing-and-Moving-Devices) |
 | Swap a dead device for a new one | [Replacing a device](Replacing-a-Device) |
 | Know which batteries to buy | [Batteries](Batteries) |
+| Get reminded to test a smoke alarm | [Maintenance tasks](Devices-and-History#maintenance-tasks) |
 | Use tracker data in automations | [Home Assistant entities](Home-Assistant-Entities) |
 | Add a dashboard card, the battery to-do list or actions | [Integration and card](Integration-and-Card) |
 | Use the sidebar in my language | [Configuration](Configuration#language) |
 | Back up or export the history | [Backup and data](Backup-and-Data) |
+| Graph the data in Prometheus or Grafana | [Prometheus metrics](Prometheus-Metrics) |
 | Fix something that isn't working | [Troubleshooting](Troubleshooting) |
 
 ## What it needs
@@ -56,6 +58,23 @@ It comes in two parts, both in the [same repository](https://github.com/tempus20
 On a phone, the tabs move to a bar at the bottom of the screen, Health lists the problems first, Settings has a row of chips that jump to each section, and the map zooms with two fingers.
 
 ![The Health tab on a phone](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/health-phone.png)
+
+## New in 1.5.0
+
+Update the app and the integration together.
+
+- [What a problem affects](Alerts-and-Notifications#what-a-problem-affects): the automations, scripts and scenes that use a device with a problem, on the Health tab and in its alerts.
+- [Buttons on phone alerts](Alerts-and-Notifications#buttons-on-phone-alerts): Mute 24 h, Ping and Battery replaced, and tapping opens the device.
+- [Incidents](Devices-and-History#incidents) on the Activity tab group related problems with a likely cause.
+- [Commands](Devices-and-History#commands) and [Reporting](Devices-and-History#reporting) sections on a device's Health tab.
+- The [effect of an upgrade](Health-Checks#effect-of-an-upgrade) of Zigbee2MQTT or coordinator firmware, and [Zigbee2MQTT settings changes](Health-Checks#zigbee2mqtt-settings-changes).
+- [What if a router goes](Network-Map#what-if-a-router-goes) and [Where to add a router](Network-Map#where-to-add-a-router) on the Map tab.
+- A [pairing helper](Pairing-and-Moving-Devices#pairing-a-new-device) that names new devices from a [naming pattern](Pairing-and-Moving-Devices#naming-pattern).
+- [Maintenance tasks](Devices-and-History#maintenance-tasks), with a to-do list and calendar in the integration.
+- [Battery brands](Batteries#battery-brands) and how long each lasts.
+- [Reliability by model](Devices-and-History#reliability-by-model).
+- [Prometheus metrics](Prometheus-Metrics).
+- New [health checks](Health-Checks#the-checks): Slow to respond, Misses commands, Reporting settings, Naming, Maintenance overdue and Worse since upgrade. They show on the Health tab and only send alerts once you turn that on.
 
 ## New in 1.2.0
 

@@ -90,6 +90,32 @@ Under each map, the tracker suggests fixes based on the latest scan. Problems co
 
 Advice that mentions a room uses the device's area in Home Assistant, so set areas on your devices to get the most out of it.
 
+## What if a router goes
+
+![What if it goes: the router taken away, the devices that would move and their likely new routers](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/v1.5.0/docs/images/router-what-if.png)
+
+Select a router on the map, or open the router itself, and choose **What if it goes?**. The tracker works out from the latest routing scan what would happen if that router lost power:
+
+- **Likely move**: each device that connects through it, or whose own router would be cut off too, with the router it would most likely move to and that link's LQI.
+- **No other router in range**: devices that have no other router they can hear. These would drop off until the router comes back.
+
+The map marks the router taken away, the devices that move, their likely new routers and the devices with no other router. **Clear** goes back to the normal map.
+
+The mesh picks its own routes, so this is the likely outcome, not a promise. Sleepy battery devices that weren't in the scan aren't counted. What if only works on the latest scan, not one picked in **Showing**.
+
+## Where to add a router
+
+Under the advice, **Where to add a router** ranks your Home Assistant areas by how much an extra router would help, and flags the top 3 on the floor plan. Each line names the area, what counts against it and what to do, for example "Hallway: 2 with no backup route, 1 weak device → add a plug-in router here". An area that has routers already gets "move one closer to them, or add another" instead.
+
+An area scores on:
+
+- devices with no backup route (these count most);
+- devices with a weak link;
+- devices that keep changing router over the last 7 days;
+- devices dropping out in the last 24 hours.
+
+Devices with problems but no area in Home Assistant aren't counted; the list says how many. If no area stands out, it says so.
+
 ## Comparing scans
 
 Once there's more than one scan, each map has **Showing** and **Compare with**:

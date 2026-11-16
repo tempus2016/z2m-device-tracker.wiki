@@ -31,11 +31,11 @@ Open a device to see its tabs:
 | Tab | What's on it |
 | --- | --- |
 | **Info** | Model, manufacturer, firmware, power source, network, area, IEEE address, radio maker (worked out from the address, useful for devices Zigbee2MQTT couldn't identify), its traffic (messages an hour over the last 6 hours, its usual rate, messages in the last 24 hours, and Zigbee2MQTT's own message, leave and address-change counters), its current and lost bindings (with **Restore** for lost ones), and the device's capabilities. The **Critical device** switch and, for mains devices, the **Ping** button are at the top. |
-| **Health** | Current problems, signal over the last 7 days, availability and 30-day uptime, monitored readings, routing from the last scan, **When this device alerts**, **Expected reporting** and **Limits for this device**. |
+| **Health** | Current problems, signal over the last 7 days, availability and 30-day uptime, monitored readings, routing from the last scan, [Commands](#commands), [Reporting](#reporting), **When this device alerts**, **Expected reporting** and **Limits for this device**. |
 | **Trends** | Link quality and battery over 24 hours, 7, 30 or 90 days, and for routers the nightly reply time. See [Trends](#trends). |
-| **History** | Every name the device has had, and its logbook: joins, leaves, renames, interviews, reconfigures, firmware updates, battery changes, and bindings added, removed, restored or unbound. For an end device, also the router it connected through in each recent routing scan, and the one with the best link. |
+| **History** | Every name the device has had, and its logbook: joins, leaves, renames, interviews, reconfigures, firmware updates, battery changes, maintenance done, reporting changes, changes to its options in Zigbee2MQTT, and bindings added, removed, restored or unbound. For an end device, also the router it connected through in each recent routing scan, and the one with the best link. |
 | **Battery** | Only for battery devices. See [Batteries](Batteries). |
-| **Notes** | Free-text notes and asset details. |
+| **Notes** | Free-text notes, asset details and [maintenance tasks](#maintenance-tasks). |
 
 ### Actions
 
@@ -87,6 +87,34 @@ Every night, the hour after the [routing scan](Network-Map#routing-scans) (04:00
 
 Ping uses Zigbee2MQTT's `bridge/request/action` API, so it needs Zigbee2MQTT 2.7 or newer. The time includes the trip through MQTT and Zigbee2MQTT, a few milliseconds.
 
+## Commands
+
+![The Commands section of a device's Health tab: commands, typical reply and missed ones over 7 days](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/v1.5.0/docs/images/commands.png)
+
+Every command sent to a device is timed: any `<name>/set` message, from Home Assistant, an automation, a script or anything else. The time runs until the device sends a state message showing what was asked (on, off, a brightness and so on). Commands within 2 seconds of each other count as one. No reply within 10 seconds, or none before the next command, counts as missed.
+
+The **Commands** section of the Health tab shows, for the last 7 days, how many commands were sent, the typical (median) reply time and how many were missed, with a chart of the typical reply per day. Commands sent while Zigbee2MQTT marks the device offline aren't counted.
+
+The [Slow to respond](Health-Checks#slow-to-respond) and [Misses commands](Health-Checks#misses-commands) checks use these times.
+
+## Reporting
+
+![The Reporting section of a device's Health tab, with a setting that drains the battery and the recommended values](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/v1.5.0/docs/images/reporting.png)
+
+Zigbee2MQTT tells each device when to report its values: no more often than a minimum interval, at least once per maximum interval, and whenever the value changes by a set amount. The **Reporting** section of the Health tab lists these in plain words, for example "Temperature: at least every 10 s, at most every 1 h, on a 0.1 °C change".
+
+Settings that need a change are flagged, with the reason and the recommended values:
+
+| Flag | When | Recommended |
+| --- | --- | --- |
+| **Drains the battery** | A battery device with any maximum interval under 5 minutes, or a minimum interval of 0 on a measurement that changes often (temperature, humidity, pressure, illuminance, CO₂, PM2.5, soil moisture). Every report wakes the radio. | Maximum 1 h, minimum 30 s, and a 0.2 °C or 1 % change instead of 0. Battery level: 1 h to 12 h. |
+| **Floods the mesh** | A mains device reporting power, energy, current or voltage with a maximum interval of 5 seconds or less, or on every change with a minimum interval under a minute. Every router has to carry that traffic. | Maximum 1 h, minimum 10 s, and a small change instead of 0. |
+| **May go silent** | A measurement with reporting turned off (maximum interval 65535), or a measurement the device has but no reporting set for it. The second only counts on devices that use configured reporting for something else: many (Aqara, most Tuya) send values without it. | Maximum 1 h. For missing reporting, **Reconfigure** asks Zigbee2MQTT to set up its defaults again. |
+
+Recommended values change only the part that's wrong and keep the rest. **Use recommended** asks first, then sends the change to Zigbee2MQTT and logs a "reporting changed" event. A battery device may be asleep: press its button just before you confirm. When the device's message rate over the last 6 hours backs up a finding, the problem says so.
+
+The [Reporting settings](Health-Checks#reporting-settings) check lists every device with a flag.
+
 ## Trends
 
 ![A device's Trends tab: link quality over 30 days with a daily min–max band, and battery with a replacement and a projection to 10 %](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/main/docs/images/trends.png)
@@ -125,11 +153,72 @@ For each device the tracker keeps:
 - **Reply times.** For routers, the nightly [ping](#ping) time, kept for 30 nights.
 - **Readings.** For temperature, humidity, pressure, CO₂, VOC, PM2.5 and soil moisture: the last value and when it last changed, for the frozen-reading check.
 
+- **Commands.** How long the device took to answer each command, and which it missed. See [Commands](#commands).
+- **Reporting.** The attribute reporting Zigbee2MQTT set up for it. See [Reporting](#reporting).
+
 The **Activity** tab shows the same events across all devices, newest first, grouped by day. It keeps the latest 3000 events.
+
+## Incidents
+
+![The Activity tab's Incidents view: related problems grouped with a likely cause](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/v1.5.0/docs/images/incidents.png)
+
+The **Activity** tab can show **Incidents** instead of **All events**. Your browser remembers the choice. An incident groups related problems on one network into one row, for example "Likely cause: router Garage plug offline · 23:10–23:40 · 14 devices affected, all back". Open a row to see its events and jump to the devices.
+
+- Problem events are a device going offline, a device leaving, an interview failing, and Zigbee2MQTT going offline or restarting.
+- A problem event starts an incident, or joins the open one on the same network if it comes within 10 minutes of that incident's last problem. Devices coming back are added to it later too.
+- Only incidents with 3 or more devices, or with Zigbee2MQTT going offline or restarting, are shown. One device going offline on its own isn't an incident.
+- An incident is **Ongoing** while one of its devices is still offline or Zigbee2MQTT is still down.
+
+The likely cause is the first of these that fits:
+
+| Likely cause | When |
+| --- | --- |
+| **Zigbee2MQTT or coordinator down** | Zigbee2MQTT went offline or restarted. |
+| **Router … offline** | A router in the incident went down no later than devices that route through it (from the last routing scan), and at least one of them followed. |
+| **Network-wide drop (interference or coordinator)** | 3 or more devices dropped within a minute of the start, through 2 or more different routers. |
+| **Cause unknown** | None of the above. |
+
+The last 50 incidents are kept. Incidents don't send notifications.
+
+## Effect of an upgrade
+
+When Zigbee2MQTT or the coordinator firmware is upgraded, the tracker compares the network's week before with the week after: devices going offline and leaving, link quality, messages and router changes. The result is on the Health tab under **Coordinators → More details**. See [Effect of an upgrade](Health-Checks#effect-of-an-upgrade).
+
+The same card lists changes to Zigbee2MQTT's own settings. See [Zigbee2MQTT settings changes](Health-Checks#zigbee2mqtt-settings-changes).
+
+## Reliability by model
+
+![Reliability by model: each model with its devices, uptime, dropouts and battery life](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/v1.5.0/docs/images/models.png)
+
+The Health tab's **Reliability by model** card groups your own devices by vendor and model, over the last 30 days. Each model shows:
+
+- how many devices you have;
+- uptime;
+- dropouts a month;
+- battery life, from devices with at least two recorded battery dates;
+- failed interviews and re-pairs.
+
+The worst models come first. **Sort models** also sorts by most devices or shortest battery life. Tap a model to list its devices. A model with just one device can't show a pattern, so it's never flagged.
 
 ## Notes and asset details
 
 The **Notes** tab has a free-text note (up to 2000 characters) and asset fields: purchase date, shop, price, warranty end date, location and serial number. Notes are a good place for "what is this, where is it, why was it removed?". They are included in the [CSV export](Backup-and-Data#csv-export).
+
+## Maintenance tasks
+
+![The Maintenance card on the Health tab: overdue and due-soon tasks with Mark done](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/v1.5.0/docs/images/maintenance.png)
+
+Maintenance tasks are recurring jobs for a device, such as "Test smoke alarm" every month or "Check door sensor magnet alignment" every year. Add them on the device's **Notes** tab: a title, how often (1 day to 10 years), when it was last done and an optional note. Smoke, leak, door, motion and radiator devices offer a few suggestions; any text works. A device can have up to 20 tasks.
+
+- The next due date is the last done date plus the interval. A task that was never done counts from the day it was added.
+- **Mark done** sets today and adds a "maintenance done" entry to the device's logbook.
+- The Health tab's **Maintenance** card lists overdue tasks and those due in the next 14 days.
+- An overdue task raises [Maintenance overdue](Health-Checks#maintenance-overdue).
+- When you [replace](Replacing-a-Device) a device, its tasks move to the new one with its notes.
+
+With the integration, the tasks are also a to-do list and a calendar. See [Maintenance to-do list](Integration-and-Card#maintenance-to-do-list).
+
+Tasks are part of the device's history, so they are in backups.
 
 ## Replacements
 

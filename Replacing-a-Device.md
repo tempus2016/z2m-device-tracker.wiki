@@ -32,7 +32,7 @@ Tick what the new device takes over. Anything the old device doesn't have is gre
 | **Name** | The new device is renamed to the old name in Zigbee2MQTT, with its Home Assistant entities. Entity IDs follow the name, so they stay the same once the old entities are gone. |
 | **Area** | The new device gets the old device's area in Home Assistant. |
 | **Bindings** | The old device's bindings to other devices and groups are re-created on the new one. Bindings to the coordinator are left out, because Zigbee2MQTT sets those up itself. Only possible when both devices are on the same network. |
-| **Notes and asset details** | The note and asset fields are copied. The serial number isn't. If the new device already has a note, the old one is added below it. Asset fields the new device already has are kept. |
+| **Notes and asset details** | The note and asset fields are copied. The serial number isn't. If the new device already has a note, the old one is added below it. Asset fields the new device already has are kept. [Maintenance tasks](Devices-and-History#maintenance-tasks) move with the notes. |
 | **Battery record** | The battery type, count and replacement dates. Off by default, because a new device comes with a fresh battery. |
 | **Remove the old device** | Force-removes the old device from Zigbee2MQTT. Its history in the tracker is kept. Starts ticked only when the old device is offline, and shows in red while it's ticked. Already done for a removed device. |
 

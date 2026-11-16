@@ -40,6 +40,12 @@ Checks skip the coordinator and removed devices.
 | `z2m_memory` | Zigbee2MQTT memory | Info | Zigbee2MQTT's own memory use grew more than 50% over the last 7 days, with at least 5 days of readings. One per network. Needs Zigbee2MQTT 2.5 or newer. |
 | `signal_dip` | Daily signal dip | Info | Average link quality across a network drops at least 25% below that day's median in the same 1 to 4 hours on at least 4 of the last 7 days, and at least 30% of its devices dip then too. One per network. |
 | `group_member_offline` | Group members offline | Info | A Zigbee2MQTT group has members that have been offline for longer than `offline_alert_minutes`. One per group, listing the offline members. |
+| `slow_commands` | Slow to respond | Info | Its typical reply to commands over the last 24 hours is above 1 s, or at least 3 times its usual over the 7 days before and above 300 ms. Needs 10 commands in the 24 hours. See [Commands](Devices-and-History#commands). |
+| `missed_commands` | Misses commands | Warning | At least 20% of the commands sent to it over the last 24 hours got no reply within 10 s, out of at least 10. Commands sent while Zigbee2MQTT marks it offline don't count. |
+| `reporting_config` | Reporting settings | Info | Its attribute reporting drains its battery, floods the mesh, or may never report a measurement. See [Reporting](Devices-and-History#reporting). |
+| `naming` | Naming | Info | It's still named by its IEEE address (`0x…`), or, when a [naming pattern](Pairing-and-Moving-Devices#naming-pattern) is set, its name doesn't follow it. |
+| `maintenance_due` | Maintenance overdue | Info | One of its [maintenance tasks](Devices-and-History#maintenance-tasks) is past its due date. |
+| `upgrade_worse` | Worse since upgrade | Info | After a Zigbee2MQTT or coordinator firmware upgrade, the week after looks clearly worse than the week before, once at least 2 days of it have passed. Shown for 30 days. One per network. See [Effect of an upgrade](#effect-of-an-upgrade). |
 
 Three more are events rather than ongoing problems. They never show on the Health tab, only as alerts:
 
@@ -50,6 +56,12 @@ Three more are events rather than ongoing problems. They never show on the Healt
 | `interview_failed` | Interview failed | A newly joined device couldn't be identified. |
 
 Turn checks off, or choose which send alerts, on **Settings → Checks**. See [Configuration](Configuration#checks) for the checks that send alerts by default. The others show on the Health tab but don't send alerts until you set them to **Show and notify**.
+
+The six checks added in 1.5.0 (Slow to respond, Misses commands, Reporting settings, Naming, Maintenance overdue and Worse since upgrade) show on the Health tab straight away, but don't send alerts until you turn that on.
+
+![A problem with its Used by list: the automations, scripts and scenes that use the device](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/v1.5.0/docs/images/used-by.png)
+
+A device with a problem also shows **Used by**: the Home Assistant automations, scripts and scenes that use it, each linked to its editor. That tells you what stops working while the problem lasts. See [What a problem affects](Alerts-and-Notifications#what-a-problem-affects).
 
 ## What to do about each
 
@@ -151,6 +163,30 @@ A light or plug in a group is offline, so the group won't switch it. Check the m
 
 Something switches on at the same time most days and drowns out the Zigbee signal: busy Wi-Fi on an overlapping channel, a microwave, or a USB 3 device near the coordinator. The detail says when it happens. **Health → Radio channels** shows the hourly chart once a network has a week of link quality from at least 3 devices. See [Radio channels](Network-Map#radio-channels).
 
+### Slow to respond
+
+Commands to the device take longer than they should, or longer than they used to. That's usually a weaker link or a busy router on the way. Check its signal and router on the [network map](Network-Map), and its **Commands** chart on the device's Health tab. A reply is the device's next state message showing what was asked.
+
+### Misses commands
+
+A light or plug that ignores one command in five usually has a weak link, or a router on the way that drops messages. Check its signal on the [network map](Network-Map), [move it](Pairing-and-Moving-Devices#moving-a-device-to-another-router) to a better router, or add a router closer by. The device's Health tab lists its missed commands for the last 7 days.
+
+### Reporting settings
+
+The device's Health tab lists its reporting under **Reporting**, with each setting that needs a change and the recommended values. **Use recommended** sends the fix to Zigbee2MQTT after you confirm. For a battery device, press its button just before you confirm. See [Reporting](Devices-and-History#reporting).
+
+### Naming
+
+The device still has the name it joined with, or a name that doesn't follow your pattern. **Rename to pattern** on the **Network health** card lists each device with its suggested name. Untick any you want to keep, then confirm. They're renamed one at a time, in Home Assistant too. See [Naming pattern](Pairing-and-Moving-Devices#naming-pattern).
+
+### Maintenance overdue
+
+A job you set on the device, such as testing a smoke alarm, is due. Do it, then choose **Mark done** on the **Maintenance** card or the device's Notes tab. See [Maintenance tasks](Devices-and-History#maintenance-tasks).
+
+### Worse since upgrade
+
+The week since a Zigbee2MQTT or coordinator firmware upgrade looks clearly worse than the week before. The detail lists what changed. **Health → Coordinators → More details** shows the before and after numbers. If devices keep dropping, check the release notes for the version and consider going back to the one before. See [Effect of an upgrade](#effect-of-an-upgrade).
+
 ## Ignoring a problem
 
 Choose **Ignore** on a problem to stop flagging it for that device, for 1 day, 7 days, 30 days or forever. Other devices and other checks aren't affected. **Settings → Ignored alerts** lists everything you've ignored, with a button to stop ignoring each one.
@@ -159,12 +195,15 @@ Choose **Ignore** on a problem to stop flagging it for that device, for 1 day, 7
 
 The problems come first, so on a phone you don't have to scroll past the status cards to reach them. Below them, the Health tab has:
 
-- **Network health**: how alerts are being sent, your thresholds, and when each network was last scanned, with buttons for the alert settings and a routing scan.
+- **Network health**: how alerts are being sent, your thresholds, and when each network was last scanned, with buttons for the alert settings and a routing scan. **Rename to pattern** appears here when devices fail the [Naming](#naming) check.
 - **Coordinators**: see [Coordinators](#coordinators) below.
+- **Maintenance**: overdue tasks and those due in the next 14 days. See [Maintenance tasks](Devices-and-History#maintenance-tasks).
 - **Batteries to buy**: with the spare batteries you have in stock. See [Batteries](Batteries#shopping-list).
+- **Battery life by brand**: once you record brands. See [Battery brands](Batteries#battery-brands).
 - **Leftover in Home Assistant**: only when there are any. See [Leftover in Home Assistant](#leftover-in-home-assistant) below.
 - **Radio channels**: your Zigbee channels against the Wi-Fi channels you've entered. See [Network map](Network-Map#radio-channels).
 - **Groups**: only when you have Zigbee2MQTT groups. See [Groups](#groups) below.
+- **Reliability by model**: see [Reliability by model](Devices-and-History#reliability-by-model).
 
 Zigbee2MQTT updates, restarts and outages are also written to the **Activity** tab.
 
@@ -182,6 +221,38 @@ Each network shows five facts: the Zigbee2MQTT version, the coordinator type and
 A network that is offline, or has a [Zigbee2MQTT memory](#zigbee2mqtt-memory) problem, opens with the details already showing.
 
 Memory, MQTT traffic and the memory chart come from the `bridge/health` messages that Zigbee2MQTT 2.5 and newer sends. With an older version, or before the first message, the card says there's no health data yet.
+
+More details also shows the [effect of the latest upgrade](#effect-of-an-upgrade) and the [Zigbee2MQTT settings changes](#zigbee2mqtt-settings-changes).
+
+### Effect of an upgrade
+
+When a network's Zigbee2MQTT version or coordinator firmware changes, the app records the upgrade and compares the week before it with the week after. **More details** shows the latest upgrade, the before and after numbers, and a short list of earlier upgrades. The last 20 upgrades per network are kept.
+
+| Compared | Marked worse when |
+| --- | --- |
+| Devices going offline per day | Up by at least 1 a day and at least doubled |
+| Average link quality | Down by at least 10 |
+| Messages per hour | Down by at least 30% and at least 10 an hour |
+| Devices leaving per day | Up by at least 0.5 a day and at least doubled |
+| Parent router changes per routing scan | Up by at least 2 per scan and at least 1.5 times |
+
+The same rules the other way round mark a number better.
+
+- Numbers appear once there's at least a day of data on both sides. Until the week is over, the card says how many days the "after" side has so far.
+- The first hour after the upgrade is left out, because the restart itself drops devices for a moment.
+- Two changes within an hour (firmware flashed, then Zigbee2MQTT updated) count as one upgrade.
+- A number is left out when its data isn't there. Devices going offline needs availability on in Zigbee2MQTT; parent changes need 2 routing scans on each side.
+- The "before" side only covers what the app saw. An app installed three days before an upgrade compares three days.
+
+A clearly worse week raises [Worse since upgrade](#worse-since-upgrade).
+
+### Zigbee2MQTT settings changes
+
+![Zigbee2MQTT settings changes on the Coordinators card](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/v1.5.0/docs/images/settings-history.png)
+
+Changes to Zigbee2MQTT's own settings are listed under **Zigbee2MQTT settings changes**, with the old and new value, and written to the **Activity** tab as "settings changed". Changes to one device's options in Zigbee2MQTT go in that device's logbook instead.
+
+Passwords, the network key, the PAN ID and tokens are never stored or shown. A change to one of them shows as **Changed (value hidden)**. The last 200 changes are kept.
 
 ### Groups
 

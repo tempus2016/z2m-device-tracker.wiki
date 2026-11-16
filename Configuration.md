@@ -4,7 +4,7 @@ Most settings live on the app's **Settings** tab in the sidebar. The firmware up
 
 The Settings tab is long on a phone. A row of chips at the top jumps to each section.
 
-Two options can only be set on the app's **Configuration** tab (**Settings → Apps → Z2M Device Tracker → Configuration**): `base_topics` and `z2m_panels`. Restart the app after changing either.
+Some options can only be set on the app's **Configuration** tab (**Settings → Apps → Z2M Device Tracker → Configuration**): `base_topics`, `z2m_panels`, `alert_actions`, the [MQTT broker](#mqtt-broker) options and `metrics_token`. Restart the app after changing any of them.
 
 ## Networks
 
@@ -36,6 +36,7 @@ With panels set, **Settings → Networks** shows a button that opens each Zigbee
 | `persistent_notifications` | `true` | Home Assistant notifications | Shows alerts in Home Assistant's notification panel. They clear themselves when the problem is fixed. |
 | `fire_events` | `true` | Automation event | Fires a `z2m_tracker_alert` event for each alert. |
 | `notify_service` | empty | Mobile notifications | Also sends alerts to a notify action, for example `notify.mobile_app_your_phone`. Only `notify.` actions are accepted; a bare name like `mobile_app_your_phone` gets `notify.` added. |
+| `alert_actions` | `true` | (Configuration tab only) | Adds **Mute 24 h**, **Ping** and **Battery replaced** buttons to alerts sent to the notify action, and opens the device when the alert is tapped. Turn it off if your notify action isn't the Companion app and rejects the extra data. See [Buttons on phone alerts](Alerts-and-Notifications#buttons-on-phone-alerts). |
 | `alert_on_join` | `true` | (Device joined check) | Alerts when a new device joins. Same as setting **Device joined** to **Notify**. |
 | `quiet_hours` | `false` | Quiet hours | Holds alerts during quiet hours and sends one summary when they end. Critical devices still alert straight away. |
 | `quiet_start` / `quiet_end` | `23:00` / `07:00` | From … to | Quiet hours as `HH:MM`, in the app's time zone. The window can cross midnight. |
@@ -58,6 +59,8 @@ On the Settings tab each check has one dropdown: **Off**, **Show in Health** or 
 The default `notify_checks` are `battery_low`, `frozen`, `interview_failed`, `joined`, `late`, `left`, `network_offline`, `offline`, `pairing_open`, `silent`, `unidentified` and `weak_signal`. Every other check shows on the Health tab only. The check keys are listed on [Health checks](Health-Checks#the-checks).
 
 `late` and `pairing_open` are new in 1.2.0. An existing install gets each one switched on once, when it updates. If you turn either off afterwards, it stays off.
+
+The checks new in 1.5.0 (`slow_commands`, `missed_commands`, `reporting_config`, `naming`, `maintenance_due` and `upgrade_worse`) aren't in the default `notify_checks`. They show on the Health tab, and send alerts only once you set them to **Show and notify**.
 
 ## Thresholds
 
@@ -127,6 +130,22 @@ mqtt_ssl: true
 Use the same broker as Zigbee2MQTT. The app's Home Assistant entities use MQTT discovery, so they appear only if Home Assistant's MQTT integration is connected to that broker too. Without `mqtt_ssl`, the login and all Zigbee messages cross your network unencrypted.
 
 If the connection fails, the app's log says why and which option to check.
+
+## Device names
+
+| Option | Default | Settings tab | What it does |
+| --- | --- | --- | --- |
+| `naming_pattern` | empty | Device names → Naming pattern | Pattern for device names, for example `{area} {type} {n}`. Fills in the name of each device that joins in **Pair a new device**, and drives the [Naming](Health-Checks#naming) check. Empty turns it off. |
+
+The tokens are `{area}`, `{type}`, `{model}` and `{n}`. See [Naming pattern](Pairing-and-Moving-Devices#naming-pattern).
+
+## Prometheus metrics
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `metrics_token` | empty | Token for the Prometheus endpoint, 16 characters or more. Empty keeps the endpoint off. |
+
+The endpoint also needs port `9099/tcp` mapped under **Network** on the app's **Configuration** tab. See [Prometheus metrics](Prometheus-Metrics).
 
 ## Home Assistant entities
 

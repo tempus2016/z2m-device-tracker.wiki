@@ -20,6 +20,7 @@
 - [Home Assistant entities](Home-Assistant-Entities)
 - [Integration and card](Integration-and-Card)
 - [Backup and data](Backup-and-Data)
+- [Prometheus metrics](Prometheus-Metrics)
 
 **Help**
 

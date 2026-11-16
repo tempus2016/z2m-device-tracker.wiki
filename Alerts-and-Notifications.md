@@ -22,6 +22,14 @@ Which problems send alerts is set per check in **Settings → Checks**. See [Hea
 - While alerts are [paused](#pause-alerts), or during [quiet hours](#quiet-hours), alerts are held and sent later, or not at all.
 - When a router goes offline, the devices behind it don't alert on their own. See [Router outages](#router-outages).
 
+## What a problem affects
+
+A device with a problem lists the Home Assistant automations, scripts and scenes that use it. On the Health tab, open **Used by** under the problem to see them, each with a link to its editor. Its alerts get a line such as "Used by: Hall lights at night, Leak shut-off (+2 more)", so you know what has stopped working before you open anything.
+
+- The list is looked up for devices with problems and for [critical devices](#critical-devices). If a lookup fails, it's tried again after 1, 5 and 15 minutes.
+- Device joined and Interview failed alerts have no Used by line, because nothing uses a device that has only just joined.
+- An item that Home Assistant's editor can't open, such as one written in YAML without an ID, is listed without a link.
+
 ## When a device alerts
 
 `offline_alert_minutes` counts from the moment Zigbee2MQTT marks the device offline, not from its last message. Zigbee2MQTT only does that after its own availability timeout: by default 10 minutes for mains devices and 25 hours for battery devices, or a timeout set for the device in Zigbee2MQTT's `configuration.yaml`. So with the defaults, a mains device alerts about 70 minutes after it goes quiet (10 + 60), and a battery device about 26 hours later (25 h + 60 min).
@@ -65,6 +73,24 @@ Turn on **Critical device** on a device's **Info** tab for devices that must nev
 Alerts to the notify action (**Mobile notifications**) for a critical device also carry the Companion app's high-priority data: `priority: high` and `ttl: 0` (Android, delivered straight away), and `push: interruption-level: time-sensitive` (iOS, shown through Focus modes).
 
 When you [replace](Replacing-a-Device) a critical device, the new one is critical too.
+
+## Buttons on phone alerts
+
+Alerts sent to the notify action through the Home Assistant Companion app come with buttons:
+
+| Button | What it does | On |
+| --- | --- | --- |
+| **Mute 24 h** | Mutes that check on that device for 24 hours, the same as muting it in the device panel. On a router outage alert it mutes the router's Offline check, which also quiets the devices behind it. | Device alerts |
+| **Ping** | [Pings](Devices-and-History#ping) the device and sends the reply time, or that it didn't answer, as a second notification. | Mains devices that can be pinged |
+| **Battery replaced** | Records a battery change today, the same as the button on the Battery tab (and in Battery Notes, if the device has it). | Low battery and Battery running down alerts |
+
+Tapping the alert opens the device in the Zigbee Tracker. Alerts about a whole network, a group, joins and leaves, the quiet hours summary and the weekly summary have no buttons; tapping them opens the Zigbee Tracker.
+
+Each alert's buttons carry a one-use code. A button works once, for 7 days, and only for the device and check the alert was sent for. Anything else is ignored and written to the app's log. The app hears the buttons through Home Assistant's `mobile_app_notification_action` event, so they work without the integration.
+
+Alerts also carry a `tag`, so a repeat of the same alert replaces the old one on the phone.
+
+The buttons are on by default. If your notify action isn't the Companion app and rejects the extra data, turn off `alert_actions` on the app's **Configuration** tab. See [Configuration](Configuration#notifications).
 
 ## Quiet hours
 

@@ -1,6 +1,6 @@
 # Integration and card
 
-The integration is optional. It reads from the app every 15 seconds and adds summary sensors, a battery to-do list and calendar, actions for automations, four dashboard cards and Repairs issues. The app keeps working, and keeps sending alerts, without it. See [Installation](Installation#the-integration-optional) to set it up.
+The integration is optional. It reads from the app every 15 seconds and adds summary sensors, battery and maintenance to-do lists and calendars, actions for automations, four dashboard cards and Repairs issues. The app keeps working, and keeps sending alerts, without it. See [Installation](Installation#the-integration-optional) to set it up.
 
 ## Sensors
 
@@ -61,13 +61,28 @@ Use it in the calendar view, or as a calendar trigger in automations.
 
 Installs from before 1.1.0 keep whatever entity IDs Home Assistant gave the list and calendar. Check them under the service device.
 
+## Maintenance to-do list
+
+**Zigbee maintenance** (`todo.z2m_tracker_maintenance`) lists the [maintenance tasks](Devices-and-History#maintenance-tasks) you've set on your devices.
+
+- Each open item is a task that is overdue or due in the next 14 days, titled `<task>: <device>`, for example `Test smoke alarm: Hall smoke`.
+- The item's due date is the task's next due date. The description says how often it repeats, when it was last done and any note.
+- **Tick an item when you've done the job.** That marks the task done today, the same as **Mark done** in the app, and moves its due date on.
+- Tasks done in the last 30 days show as completed items.
+
+## Maintenance calendar
+
+**Zigbee maintenance** (`calendar.z2m_tracker_maintenance`) has an all-day event on each task's next due date, and a **Done: …** event on the day it was last done.
+
+The maintenance list and calendar need app 1.5.0 or newer.
+
 ## Actions
 
 The integration adds these actions for automations and scripts. Pick the device by name with `device_id` (any Zigbee2MQTT device in Home Assistant). In YAML, `ieee` takes an IEEE address instead.
 
 | Action | What it does | Fields |
 | --- | --- | --- |
-| `z2m_tracker.battery_replaced` | Records a battery change. Also updates Battery Notes when it tracks the device. | `device_id`; `date` (default today); `battery_type`, to save the type at the same time |
+| `z2m_tracker.battery_replaced` | Records a battery change. Also updates Battery Notes when it tracks the device. | `device_id`; `date` (default today); `battery_type`, to save the type at the same time; `brand`, the brand of the new batteries (see [Battery brands](Batteries#battery-brands)) |
 | `z2m_tracker.mute_device` | Stops the tracker flagging problems with a device, the same as **Ignore** in the app. | `device_id`; `checks` (default all, any device check including `late`, `router_hopping` and `slow_router`); `duration` (default until you unmute it in the app) |
 | `z2m_tracker.run_network_scan` | Starts a [routing scan](Network-Map#routing-scans). | `base_topic` (default every network) |
 | `z2m_tracker.reconfigure` | Reconfigures a device. Wake a battery device first. | `device_id` |
@@ -93,7 +108,10 @@ actions:
   - action: z2m_tracker.battery_replaced
     data:
       device_id: 4f1c9e0a7b2d4c6e8f01a2b3c4d5e6f7
+      brand: Panasonic
 ```
+
+`brand` is optional, and needs app 1.5.0 or newer. A brand that isn't on your list in the app yet is added to it.
 
 ### Example: mute a device while it's unplugged
 

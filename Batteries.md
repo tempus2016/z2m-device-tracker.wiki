@@ -27,6 +27,20 @@ If the device is also set up in Battery Notes, recording a replacement in the tr
 
 You can delete a replacement record from the Battery tab.
 
+## Battery brands
+
+![Battery life by brand on the Health tab](https://raw.githubusercontent.com/tempus2016/z2m-device-tracker/v1.5.0/docs/images/battery-brands.png)
+
+A battery change can record the brand of the new batteries, so you can see which ones last.
+
+- Keep your list of brands under **Settings → Battery brands**, or with **Manage brands** next to the brand dropdown. Removing a brand from the list doesn't change changes already recorded. The list holds up to 50 brands.
+- When you add a replacement on the Battery tab, pick the brand from the **Brand (optional)** dropdown. It starts on the brand you used last for that battery type.
+- **Change brand** on a replacement record sets or clears the brand afterwards.
+- The `z2m_tracker.battery_replaced` [action](Integration-and-Card#actions) takes an optional `brand`. A brand that isn't on your list yet is added to it.
+- The [CSV export](Backup-and-Data#csv-export) has a `battery_brand` column.
+
+The **Battery life by brand** card on the Health tab compares brands for each battery type: the average time from one battery change to the next on the same device, the shortest and longest, and how many batteries were used up. Only batteries that have run out count. The battery in a device now hasn't run out yet, so it's shown as "in use now" but not in the average.
+
 ## Estimates
 
 Once a battery has at least five daily readings spread over two weeks since its last replacement, the tracker fits a straight line to the last 120 days and estimates the days until it reaches 10%. The estimate:

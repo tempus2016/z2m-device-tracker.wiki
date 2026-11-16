@@ -25,7 +25,7 @@ This is separate from Home Assistant's own backups, so you can move the history 
 
 **Settings → Export CSV** downloads every device (except the coordinator) as a spreadsheet, one row per device:
 
-IEEE address, name, former names, status, network, vendor, model, model ID, manufacturer, radio maker, description, type, power source, firmware, first seen, last seen, removed date, 24-hour signal, battery level, battery type and count, battery installed and last replaced dates, number of replacements, 30-day uptime, area, Home Assistant name, purchase date, shop, price, warranty end, location, serial number and note.
+IEEE address, name, former names, status, network, vendor, model, model ID, manufacturer, radio maker, description, type, power source, firmware, first seen, last seen, removed date, 24-hour signal, battery level, battery type and count, battery installed and last replaced dates, battery brand, number of replacements, 30-day uptime, area, Home Assistant name, purchase date, shop, price, warranty end, location, serial number and note.
 
 ## Importing older history
 
