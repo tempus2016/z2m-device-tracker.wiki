@@ -106,7 +106,7 @@ A start and end time that are the same aren't a valid window. See [Firmware upda
 
 ## MQTT broker
 
-By default the app uses the broker Home Assistant offers to apps, the Mosquitto broker app. To use another broker, set `mqtt_host` and restart the app. These options are on the app's **Configuration** tab, under **Show unused optional configuration options** if they're hidden.
+By default the app uses the broker Home Assistant offers to apps, the Mosquitto broker app. To use another broker, set `mqtt_host` and restart the app. These options are at the bottom of the app's **Configuration** tab, from version 1.4.0.
 
 | Option | Default | What it does |
 | --- | --- | --- |
