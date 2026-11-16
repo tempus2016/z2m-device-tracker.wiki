@@ -4,7 +4,7 @@ The app's **Log** tab (**Settings → Apps → Z2M Device Tracker → Log**) is 
 
 ## No devices appear
 
-- Check the log for `Connected to MQTT, subscribing to zigbee2mqtt/#`. If it says the connection failed, check the Mosquitto broker app is running and the MQTT integration is set up in Home Assistant.
+- Check the log for `Connected to MQTT, subscribing to zigbee2mqtt/#`. If it says the connection failed, it also says what to check: the Mosquitto broker app and the MQTT integration, or the `mqtt_` options if you [set a broker there](Configuration#mqtt-broker).
 - Check the base topic. If Zigbee2MQTT's `mqtt.base_topic` isn't `zigbee2mqtt`, set it in `base_topics` on the app's Configuration tab and restart the app. See [Configuration](Configuration#networks).
 - Restart Zigbee2MQTT. It publishes its device list on start, and the tracker builds its list from that.
 
@@ -55,6 +55,11 @@ That comes from the health messages Zigbee2MQTT 2.5 and newer sends, every 10 mi
 - Check the app is running.
 - Check the address in **Settings → Devices & services → Z2M Device Tracker → Configure**. It should be `http://<app hostname>:8099`. The app's hostname is on its **Info** tab.
 - The app only accepts connections from Home Assistant on the same machine, so it can't be reached from another host.
+- After updating to 1.4.0, update the integration too. The app now needs an API token, which an older integration doesn't send. If both are 1.4.0 and it still says unreachable, restart Home Assistant once the app is running: the integration fetches the token from Home Assistant when it starts and whenever the app refuses it.
+
+## A device list was held
+
+If Zigbee2MQTT sends a device list without more than half of a network's devices, Activity shows **device list held** and nothing is removed. The list is applied if it arrives again at least 5 minutes later; Zigbee2MQTT sends it again whenever a device changes or Zigbee2MQTT restarts. This stops one stray message from marking every device removed. If you really removed most devices at once, restart Zigbee2MQTT after 5 minutes.
 
 ## "Custom element doesn't exist: z2m-tracker-card"
 

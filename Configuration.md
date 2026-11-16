@@ -35,7 +35,7 @@ With panels set, **Settings → Networks** shows a button that opens each Zigbee
 | `alerts_enabled` | `true` | Send alerts | Master switch. Off sends nothing, including the weekly summary, but keeps your other choices. With the integration, Settings → Repairs stays empty while it's off. |
 | `persistent_notifications` | `true` | Home Assistant notifications | Shows alerts in Home Assistant's notification panel. They clear themselves when the problem is fixed. |
 | `fire_events` | `true` | Automation event | Fires a `z2m_tracker_alert` event for each alert. |
-| `notify_service` | empty | Mobile notifications | Also sends alerts to a notify action, for example `notify.mobile_app_your_phone`. |
+| `notify_service` | empty | Mobile notifications | Also sends alerts to a notify action, for example `notify.mobile_app_your_phone`. Only `notify.` actions are accepted; a bare name like `mobile_app_your_phone` gets `notify.` added. |
 | `alert_on_join` | `true` | (Device joined check) | Alerts when a new device joins. Same as setting **Device joined** to **Notify**. |
 | `quiet_hours` | `false` | Quiet hours | Holds alerts during quiet hours and sends one summary when they end. Critical devices still alert straight away. |
 | `quiet_start` / `quiet_end` | `23:00` / `07:00` | From … to | Quiet hours as `HH:MM`, in the app's time zone. The window can cross midnight. |
@@ -103,6 +103,30 @@ Set these under **Schedule** on the **Updates** tab.
 | `ota_min_battery` | `30` | Minimum battery | Battery level (0–100) below which battery devices are skipped by **Update now**, **Update all** and the overnight run. **Update anyway** overrides it for one device. |
 
 A start and end time that are the same aren't a valid window. See [Firmware updates](Firmware-Updates).
+
+## MQTT broker
+
+By default the app uses the broker Home Assistant offers to apps, the Mosquitto broker app. To use another broker, set `mqtt_host` and restart the app. These options are on the app's **Configuration** tab, under **Show unused optional configuration options** if they're hidden.
+
+| Option | Default | What it does |
+| --- | --- | --- |
+| `mqtt_host` | empty | Address of your broker. Empty uses the one Home Assistant offers. |
+| `mqtt_port` | `1883` | Its port. Usually `1883`, or `8883` with TLS. |
+| `mqtt_user` / `mqtt_password` | empty | Login for that broker. Leave empty if it allows anonymous connections. |
+| `mqtt_ssl` | `false` | Connect over TLS. |
+| `mqtt_ssl_verify` | `true` | Check the broker's TLS certificate. Turn off only for a self-signed certificate on a network you trust. |
+
+```yaml
+mqtt_host: 192.0.2.10
+mqtt_port: 8883
+mqtt_user: z2m_tracker
+mqtt_password: your-password
+mqtt_ssl: true
+```
+
+Use the same broker as Zigbee2MQTT. The app's Home Assistant entities use MQTT discovery, so they appear only if Home Assistant's MQTT integration is connected to that broker too. Without `mqtt_ssl`, the login and all Zigbee messages cross your network unencrypted.
+
+If the connection fails, the app's log says why and which option to check.
 
 ## Home Assistant entities
 

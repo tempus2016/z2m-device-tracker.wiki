@@ -11,7 +11,7 @@ Install the app first. The integration is optional and only talks to the app.
 2. Find **Z2M Device Tracker** in the store, choose **Install**, then **Start**.
 3. Open **Zigbee Tracker** from the sidebar.
 
-The app needs an MQTT broker set up in Home Assistant, normally the **Mosquitto broker** app with the MQTT integration. It picks up the broker's address and login from Home Assistant, so there is nothing to enter.
+The app needs an MQTT broker, the same one Zigbee2MQTT uses. Normally that's the **Mosquitto broker** app with the MQTT integration: the app picks up its address and login from Home Assistant, so there is nothing to enter. For a broker elsewhere, such as Mosquitto on another server or in Docker, set it in the app's options instead. See [Configuration](Configuration#mqtt-broker).
 
 ### First start
 
@@ -38,7 +38,7 @@ The integration adds five summary sensors, a battery to-do list and calendar, ac
 1. In HACS, go to **⋮ → Custom repositories** and add
    `https://github.com/tempus2016/z2m-device-tracker` as type **Integration**.
 2. Download **Z2M Device Tracker** and restart Home Assistant.
-3. Go to **Settings → Devices & services → Add integration** and pick **Z2M Device Tracker**.
+3. With the app running, **Settings → Devices & services** shows **Z2M Device Tracker** under **Discovered**. Choose **Add**. (Or go to **Add integration** and pick **Z2M Device Tracker**.)
 4. The app's address is filled in for you. Choose **Submit**.
 
 The integration needs Home Assistant 2025.1 or newer. Only one copy can be set up.
@@ -50,7 +50,7 @@ You don't need the integration for alerts or for the per-device entities: the ap
 - **App:** Home Assistant shows an update on the app's page when a new version is out. The history is kept across updates.
 - **Integration:** update from HACS, restart Home Assistant, then hard-refresh the browser (Ctrl/Cmd + Shift + R) so the new card loads.
 
-Keep the app and integration on the same version.
+Keep the app and integration on the same version. From 1.4.0 the app only answers the integration when it sends the app's API token, which Home Assistant receives from the app automatically. An integration older than 1.4.0 has no token and shows the app as unreachable, so update both.
 
 ## Removing it
 

@@ -79,6 +79,8 @@ The integration adds these actions for automations and scripts. Pick the device 
 
 Wrong input, such as a device that isn't from Zigbee2MQTT, stops the action with a message that says what was wrong.
 
+From 1.4.0 these actions, and ticking items on the battery to-do list, are for administrators. Automations and scripts can still call them. A user who isn't an administrator gets **Unauthorized**, and the cards show them the devices without notes or asset details.
+
 ### Example: record a battery change by scanning a tag
 
 Stick an NFC tag on the device, and scan it after changing the battery:
