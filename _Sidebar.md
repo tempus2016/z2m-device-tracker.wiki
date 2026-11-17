@@ -14,6 +14,7 @@
 - [Pairing and moving devices](Pairing-and-Moving-Devices)
 - [Replacing a device](Replacing-a-Device)
 - [Batteries](Batteries)
+- [Community ratings](Community-Ratings)
 
 **Home Assistant**
 

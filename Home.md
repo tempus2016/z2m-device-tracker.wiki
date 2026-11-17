@@ -4,6 +4,8 @@ History, health checks and alerts for every device on your Zigbee2MQTT networks.
 
 Ever had a device show up as `0x30eb5affff5cf5ca` and had no idea what it used to be? The tracker records every name, model, area and change, and keeps the record after the device is gone. It also watches each device's signal, battery and readings, and tells you when something needs attention.
 
+> **New in 2.0:** [rate your devices](Community-Ratings) and help everyone choose Zigbee devices that work.
+
 It comes in two parts, both in the [same repository](https://github.com/tempus2016/z2m-device-tracker):
 
 | Part | What it does |
@@ -28,6 +30,7 @@ It comes in two parts, both in the [same repository](https://github.com/tempus20
 | Pair a device, or move it to a closer router | [Pairing and moving devices](Pairing-and-Moving-Devices) |
 | Swap a dead device for a new one | [Replacing a device](Replacing-a-Device) |
 | Know which batteries to buy | [Batteries](Batteries) |
+| Rate my devices, or see which models others recommend | [Community ratings](Community-Ratings) |
 | Get reminded to test a smoke alarm | [Maintenance tasks](Devices-and-History#maintenance-tasks) |
 | Use tracker data in automations | [Home Assistant entities](Home-Assistant-Entities) |
 | Add a dashboard card, the battery to-do list or actions | [Integration and card](Integration-and-Card) |
