@@ -1,5 +1,7 @@
 # Z2M Device Tracker
 
+> **The guide has moved to [tempus2016.github.io/z2m-device-tracker](https://tempus2016.github.io/z2m-device-tracker/).** These wiki pages are no longer updated. The new site also has a [device ratings page](https://tempus2016.github.io/z2m-device-tracker/ratings.html) listing the Zigbee models people recommend, and the ones to avoid.
+
 History, health checks and alerts for every device on your Zigbee2MQTT networks.
 
 Ever had a device show up as `0x30eb5affff5cf5ca` and had no idea what it used to be? The tracker records every name, model, area and change, and keeps the record after the device is gone. It also watches each device's signal, battery and readings, and tells you when something needs attention.
